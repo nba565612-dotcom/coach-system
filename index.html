@@ -336,7 +336,7 @@
     }
 
     async function loadSystemData() {
-      if (!WEB_APP_URL || WEB_APP_URL.includes('https://script.google.com/macros/s/AKfycbyJHnTdtjsksbygU-ZzqdyfZ3muEpsrVCceLj3W6lCHeJ87AXqE76F1sQLT7BInm0P7yg/exec')) {
+      if (!WEB_APP_URL || WEB_APP_URL.includes('貼上你的_WEB_APP_URL')) {
         showToast('請先在程式碼中填入你的 Google Apps Script 網址', 'err');
         return;
       }
@@ -430,7 +430,6 @@
       };
 
       try {
-        // Apps Script Web App 搭配 text/plain 可避免部分瀏覽器預檢限制
         const res = await fetch(WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
