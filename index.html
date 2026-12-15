@@ -20,6 +20,8 @@
       --err-text: #991b1b;
       --insight-bg: #fffbeb;
       --insight-border: #fde68a;
+      --warn-bg: #fef2f2;
+      --warn-text: #991b1b;
     }
     * { box-sizing: border-box; }
     body {
@@ -88,17 +90,17 @@
     }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-bottom: 12px;
     }
     .tab {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 8px;
+      padding: 10px 6px;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -125,6 +127,49 @@
     .sheet-head h2 {
       margin: 0;
       font-size: 1.05rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-box {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .bar-wrap {
+      background: #e5e7eb;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .alert-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-weight: 600;
+      margin-left: 6px;
     }
     .insight-box {
       background: var(--insight-bg);
@@ -284,6 +329,10 @@
     .client-item {
       border-bottom: 1px solid var(--border);
       padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
     .client-item:last-child { border-bottom: none; }
     .badge {
@@ -312,13 +361,53 @@
     <div id="toastBox"></div>
 
     <div class="tabs">
-      <div class="tab active" data-tab="log" onclick="switchTab('log')">＋ 記錄課程</div>
-      <div class="tab" data-tab="clients" onclick="switchTab('clients')">學員與堂數</div>
-      <div class="tab" data-tab="history" onclick="switchTab('history')">近期紀錄</div>
+      <div class="tab active" data-tab="dashboard" onclick="switchTab('dashboard')">總覽</div>
+      <div class="tab" data-tab="log" onclick="switchTab('log')">＋ 記錄</div>
+      <div class="tab" data-tab="clients" onclick="switchTab('clients')">學員</div>
+      <div class="tab" data-tab="history" onclick="switchTab('history')">紀錄</div>
     </div>
 
+    <!-- 分頁 0：Dashboard 總覽 -->
+    <section id="tab-dashboard">
+      <div class="card">
+        <h2>營運與堂數總覽</h2>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">在籍學員</div>
+            <div class="kpi-val" id="kpiClients">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">剩餘總堂數</div>
+            <div class="kpi-val" id="kpiRemaining">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">已完成課程</div>
+            <div class="kpi-val" id="kpiCompleted">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">低堂數提醒（≤2堂）</div>
+            <div class="kpi-val" id="kpiLowPkg">-</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.88rem;font-weight:700;margin-bottom:4px;">已完成課型分佈</div>
+        <div class="bar-wrap"><div id="typeBarFill" class="bar-fill" style="width:0%;"></div></div>
+        <div id="typeBreakdownText" class="muted">載入中...</div>
+      </div>
+
+      <div class="card">
+        <h2>續約與堂數提醒</h2>
+        <div id="lowPkgList"><div class="muted">載入中...</div></div>
+      </div>
+
+      <div class="card">
+        <h2>學員快速帶入與焦點</h2>
+        <div id="dashQuickClients"><div class="muted">載入中...</div></div>
+      </div>
+    </section>
+
     <!-- 分頁 1：編輯／記錄課程 -->
-    <section id="tab-log" class="card">
+    <section id="tab-log" class="card hidden">
       <div class="sheet-head">
         <h2>編輯課程</h2>
         <button type="button" class="btn btn-accent" onclick="handleAddCardByType()">＋ 新增卡片</button>
@@ -498,9 +587,81 @@
       document.querySelectorAll('.tab').forEach(el => {
         el.classList.toggle('active', el.dataset.tab === tabName);
       });
-      ['log', 'clients', 'history'].forEach(name => {
+      ['dashboard', 'log', 'clients', 'history'].forEach(name => {
         document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tabName);
       });
+    }
+
+    function jumpToLogWithClient(clientId) {
+      document.getElementById('clientSelect').value = clientId;
+      onClientOrTypeChange();
+      switchTab('log');
+    }
+
+    function renderDashboard() {
+      const clients = systemData.clients || [];
+      const pkgs = systemData.packages || [];
+      const logs = systemData.logs || [];
+
+      const activeClients = clients.filter(c => !c.status || c.status === 'active');
+      const totalRemaining = pkgs.reduce((sum, p) => sum + (Number(p.remaining_sessions) || 0), 0);
+      const completedLogs = logs.filter(l => l.status === 'completed');
+      const lowPkgs = pkgs.filter(p => Number(p.remaining_sessions) <= 2);
+
+      document.getElementById('kpiClients').textContent = activeClients.length;
+      document.getElementById('kpiRemaining').textContent = totalRemaining;
+      document.getElementById('kpiCompleted').textContent = completedLogs.length;
+      document.getElementById('kpiLowPkg').textContent = lowPkgs.length;
+
+      const strCount = completedLogs.filter(l => l.service_type === 'strength').length;
+      const msgCount = completedLogs.filter(l => l.service_type === 'massage').length;
+      const fnCount = completedLogs.filter(l => l.service_type === 'functional').length;
+      const totalType = strCount + msgCount + fnCount;
+
+      const strPct = totalType > 0 ? Math.round((strCount / totalType) * 100) : 0;
+      document.getElementById('typeBarFill').style.width = `${strPct}%`;
+      document.getElementById('typeBreakdownText').textContent =
+        `重訓 ${strCount} 堂｜運動按摩 ${msgCount} 堂｜功能性訓練 ${fnCount} 堂`;
+
+      const lowBox = document.getElementById('lowPkgList');
+      if (lowPkgs.length === 0) {
+        lowBox.innerHTML = '<div class="muted">目前沒有剩餘堂數 2 堂以下的方案</div>';
+      } else {
+        lowBox.innerHTML = lowPkgs.map(p => {
+          const client = clients.find(c => c.client_id === p.client_id);
+          const cName = client ? client.name : p.client_id;
+          return `
+            <div class="client-item">
+              <div>
+                <strong>${escapeHtml(cName)}</strong>
+                <span class="alert-pill">剩 ${p.remaining_sessions} 堂</span>
+                <div class="muted">${escapeHtml(p.package_id)}｜${escapeHtml(p.service_type)}</div>
+              </div>
+              <button type="button" class="btn-sm" onclick="jumpToLogWithClient('${escapeJs(p.client_id)}')">＋ 記錄</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const quickBox = document.getElementById('dashQuickClients');
+      if (clients.length === 0) {
+        quickBox.innerHTML = '<div class="muted">尚無學員資料</div>';
+      } else {
+        quickBox.innerHTML = clients.map(c => {
+          const myPkgs = pkgs.filter(p => p.client_id === c.client_id);
+          const pkgText = myPkgs.map(p => `${p.service_type} 剩 ${p.remaining_sessions} 堂`).join('、') || '無方案';
+          return `
+            <div class="client-item">
+              <div>
+                <strong>${escapeHtml(c.name)}</strong>
+                <div class="muted">${escapeHtml(pkgText)}</div>
+                <div class="muted">焦點：${escapeHtml(c.latest_focus || '無')}</div>
+              </div>
+              <button type="button" class="btn-sm" onclick="jumpToLogWithClient('${escapeJs(c.client_id)}')">＋ 記這堂</button>
+            </div>
+          `;
+        }).join('');
+      }
     }
 
     function onClientOrTypeChange() {
@@ -978,7 +1139,6 @@
       const clientId = document.getElementById('clientSelect').value;
       const logs = (systemData.logs || []).filter(l => l.client_id === clientId);
 
-      // 運動按摩：統計該學員常出現的主訴／處理部位
       const msgLogs = logs.filter(l => l.service_type === 'massage');
       const areaCount = {};
       msgLogs.forEach(l => {
@@ -1014,7 +1174,6 @@
         `;
       }
 
-      // 功能性訓練：回顧該學員過去的代償觀察與主題
       const fnLogs = logs.filter(l => l.service_type === 'functional');
       const fnBox = document.getElementById('functionalInsightContent');
       if (fnLogs.length === 0) {
@@ -1047,6 +1206,7 @@
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || '讀取失敗');
         systemData = json.data;
+        renderDashboard();
         renderClientSelect();
         populateExerciseDatalists();
         renderClientInsights();
@@ -1212,9 +1372,12 @@
         const pkgText = myPkgs.map(p => `${p.service_type}：剩 ${p.remaining_sessions}/${p.total_sessions} 堂`).join('、') || '無方案';
         return `
           <div class="client-item">
-            <div><strong>${c.name}</strong> <span class="badge">${c.status || 'active'}</span></div>
-            <div class="muted">${pkgText}</div>
-            <div class="muted">重點提醒：${c.latest_focus || '無'}</div>
+            <div>
+              <strong>${escapeHtml(c.name)}</strong> <span class="badge">${escapeHtml(c.status || 'active')}</span>
+              <div class="muted">${escapeHtml(pkgText)}</div>
+              <div class="muted">重點提醒：${escapeHtml(c.latest_focus || '無')}</div>
+            </div>
+            <button type="button" class="btn-sm" onclick="jumpToLogWithClient('${escapeJs(c.client_id)}')">＋ 記這堂</button>
           </div>
         `;
       }).join('');
@@ -1230,9 +1393,11 @@
 
       box.innerHTML = logs.map(l => `
         <div class="client-item">
-          <div><strong>${l.client_id}</strong> <span class="badge">${l.service_type}</span> <span class="badge">${l.status}</span></div>
-          <div class="muted">日期：${String(l.date).slice(0, 10)}｜功課：${l.homework || '無'}</div>
-          <div class="muted">提醒：${l.next_reminder || '無'}</div>
+          <div>
+            <strong>${escapeHtml(l.client_id)}</strong> <span class="badge">${escapeHtml(l.service_type)}</span> <span class="badge">${escapeHtml(l.status)}</span>
+            <div class="muted">日期：${escapeHtml(String(l.date).slice(0, 10))}｜功課：${escapeHtml(l.homework || '無')}</div>
+            <div class="muted">提醒：${escapeHtml(l.next_reminder || '無')}</div>
+          </div>
         </div>
       `).join('');
     }
