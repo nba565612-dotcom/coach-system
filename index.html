@@ -11,9 +11,10 @@
       --subcard: #f8fafc;
       --text: #111827;
       --muted: #6b7280;
-      --primary: #111827;
+      --primary: #18181b;
       --accent: #0f766e;
       --border: #e5e7eb;
+      --active-bg: #f1f3f5;
       --success-bg: #ecfdf5;
       --success-text: #065f46;
       --err-bg: #fef2f2;
@@ -31,26 +32,219 @@
       color: var(--text);
       padding-bottom: 56px;
     }
+
+    /* 頂部列 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .icon-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 側邊抽屜選單 */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.35);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(82vw, 320px);
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      z-index: 60;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border: 1.8px solid var(--text);
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .close-x {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .drawer-cta-wrap {
+      padding: 14px 16px 10px 16px;
+    }
+    .drawer-cta {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .drawer-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 10px;
+    }
+    .nav-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 12px;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1f2937;
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-item:hover {
+      background: #f8fafc;
+    }
+    .nav-item.active {
+      background: var(--active-bg);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-ico {
+      width: 20px;
+      text-align: center;
+      font-size: 1rem;
+      color: #4b5563;
+    }
+    .nav-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
+      background: #fafafa;
+    }
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .reset-btn {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #374151;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    /* 主內容區 */
     .container {
       max-width: 640px;
       margin: 0 auto;
       padding: 14px;
     }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .header h1 {
-      font-size: 1.2rem;
-      margin: 0;
-    }
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.9rem;
+      padding: 8px 12px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -87,27 +281,6 @@
     .btn-primary:disabled {
       opacity: 0.5;
       cursor: not-allowed;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .tab {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 6px;
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
     }
     .card {
       background: var(--card);
@@ -352,23 +525,81 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>教練紀錄與堂數</h1>
-      <button class="btn btn-secondary" onclick="loadSystemData()">重新整理</button>
+  <!-- 遮罩與側邊抽屜選單 -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="sideDrawer" class="drawer" aria-label="側邊導覽選單">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="brand-mark">⊞</span>
+        <span>教練管理空間</span>
+      </div>
+      <button type="button" class="close-x" onclick="closeDrawer()" aria-label="關閉選單">✕</button>
     </div>
 
+    <div class="drawer-cta-wrap">
+      <button type="button" class="drawer-cta" onclick="selectView('log', true)">
+        <span>＋</span>
+        <span>新增課程紀錄</span>
+      </button>
+    </div>
+
+    <nav class="drawer-nav">
+      <button type="button" class="nav-item active" data-view="dashboard" onclick="selectView('dashboard', true)">
+        <span class="nav-left"><span class="nav-ico">⊞</span><span>Dashboard</span></span>
+        <span class="nav-count"></span>
+      </button>
+      <button type="button" class="nav-item" data-view="clients" onclick="selectView('clients', true)">
+        <span class="nav-left"><span class="nav-ico">👥</span><span>學員管理</span></span>
+        <span id="countClients" class="nav-count">0</span>
+      </button>
+      <button type="button" class="nav-item" data-view="history" onclick="selectView('history', true)">
+        <span class="nav-left"><span class="nav-ico">📋</span><span>課程紀錄</span></span>
+        <span id="countLogs" class="nav-count">0</span>
+      </button>
+      <button type="button" class="nav-item" data-view="exercises" onclick="selectView('exercises', true)">
+        <span class="nav-left"><span class="nav-ico">🏋️</span><span>動作資料庫</span></span>
+        <span id="countExercises" class="nav-count">0</span>
+      </button>
+      <button type="button" class="nav-item" data-view="assessments" onclick="selectView('assessments', true)">
+        <span class="nav-left"><span class="nav-ico">〰</span><span>評估管理</span></span>
+        <span id="countAssessments" class="nav-count">0</span>
+      </button>
+      <button type="button" class="nav-item" data-view="plans" onclick="selectView('plans', true)">
+        <span class="nav-left"><span class="nav-ico">🗓</span><span>訓練計畫</span></span>
+        <span id="countPlans" class="nav-count">0</span>
+      </button>
+      <button type="button" class="nav-item" data-view="analytics" onclick="selectView('analytics', true)">
+        <span class="nav-left"><span class="nav-ico">📊</span><span>數據分析</span></span>
+        <span class="nav-count"></span>
+      </button>
+    </nav>
+
+    <div class="drawer-footer">
+      <div id="syncStatusText" class="footer-note">雲端同步：Google Sheets + Apps Script</div>
+      <button type="button" class="reset-btn" onclick="resetLocalAndReload()">
+        <span>↺</span>
+        <span>重設測試資料</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 頂部列 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn" onclick="openDrawer()" aria-label="開啟選單">☰</button>
+      <h1 id="pageTitle" class="topbar-title">Dashboard</h1>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-secondary" onclick="loadSystemData()">重新整理</button>
+      <button type="button" class="btn btn-accent" onclick="selectView('log', false)">＋ 新增課程</button>
+    </div>
+  </header>
+
+  <div class="container">
     <div id="toastBox"></div>
 
-    <div class="tabs">
-      <div class="tab active" data-tab="dashboard" onclick="switchTab('dashboard')">總覽</div>
-      <div class="tab" data-tab="log" onclick="switchTab('log')">＋ 記錄</div>
-      <div class="tab" data-tab="clients" onclick="switchTab('clients')">學員</div>
-      <div class="tab" data-tab="history" onclick="switchTab('history')">紀錄</div>
-    </div>
-
-    <!-- 分頁 0：Dashboard 總覽 -->
-    <section id="tab-dashboard">
+    <!-- 1. Dashboard -->
+    <section id="view-dashboard">
       <div class="card">
         <h2>營運與堂數總覽</h2>
         <div class="kpi-grid">
@@ -406,8 +637,8 @@
       </div>
     </section>
 
-    <!-- 分頁 1：編輯／記錄課程 -->
-    <section id="tab-log" class="card hidden">
+    <!-- 2. 新增課程紀錄 -->
+    <section id="view-log" class="card hidden">
       <div class="sheet-head">
         <h2>編輯課程</h2>
         <button type="button" class="btn btn-accent" onclick="handleAddCardByType()">＋ 新增卡片</button>
@@ -448,7 +679,7 @@
           </div>
         </div>
 
-        <!-- 1. 重訓：動作卡片＋逐組記錄 -->
+        <!-- 重訓：動作卡片＋逐組記錄 -->
         <div id="fields-strength">
           <datalist id="strengthExerciseList"></datalist>
           <div id="strengthCardsContainer"></div>
@@ -457,7 +688,7 @@
           </button>
         </div>
 
-        <!-- 2. 運動按摩：學員常見問題回顧＋按摩部位卡片 -->
+        <!-- 運動按摩：學員常見問題回顧＋按摩部位卡片 -->
         <div id="fields-massage" class="hidden">
           <div id="massageClientInsight" class="insight-box">
             <div class="insight-title">這位學員常見問題回顧</div>
@@ -471,7 +702,7 @@
           </button>
         </div>
 
-        <!-- 3. 功能性訓練：功能性動作庫＋功能性訓練卡片 -->
+        <!-- 功能性訓練：功能性動作庫＋功能性訓練卡片 -->
         <div id="fields-functional" class="hidden">
           <div id="functionalClientInsight" class="insight-box">
             <div class="insight-title">這位學員常見代償／動作焦點</div>
@@ -499,27 +730,89 @@
       </form>
     </section>
 
-    <!-- 分頁 2：學員與剩餘堂數 -->
-    <section id="tab-clients" class="card hidden">
-      <h2>學員與方案剩餘堂數</h2>
+    <!-- 3. 學員管理 -->
+    <section id="view-clients" class="card hidden">
+      <h2>學員管理與方案剩餘堂數</h2>
       <div id="clientsList"><div class="muted">載入中...</div></div>
     </section>
 
-    <!-- 分頁 3：近期紀錄 -->
-    <section id="tab-history" class="card hidden">
-      <h2>近期課程紀錄</h2>
+    <!-- 4. 課程紀錄 -->
+    <section id="view-history" class="card hidden">
+      <h2>課程紀錄</h2>
+      <div class="field">
+        <input type="text" id="historyFilterInput" oninput="renderHistoryTab()" placeholder="搜尋學員編號、課型或功課／提醒..." />
+      </div>
       <div id="historyList"><div class="muted">載入中...</div></div>
+    </section>
+
+    <!-- 5. 動作資料庫 -->
+    <section id="view-exercises" class="card hidden">
+      <h2>動作資料庫（Exercises）</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>類別</label>
+          <select id="libCategory">
+            <option value="strength">重訓（strength）</option>
+            <option value="massage">運動按摩（massage）</option>
+            <option value="functional">功能性訓練（functional）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>部位／焦點</label>
+          <input type="text" id="libArea" placeholder="例：胸、肩、骨盆穩定" />
+        </div>
+      </div>
+      <div class="field">
+        <label>動作或項目名稱</label>
+        <input type="text" id="libName" placeholder="例：槓鈴臥推、單腳 RDL" />
+      </div>
+      <div class="field">
+        <label>提示／備註</label>
+        <input type="text" id="libNote" placeholder="例：肩胛後收下沉、重心放前腳跟" />
+      </div>
+      <button type="button" class="btn btn-primary" style="margin-bottom:14px;" onclick="addLibraryItemFromTab()">＋ 加入動作資料庫</button>
+      <div id="exercisesList"><div class="muted">載入中...</div></div>
+    </section>
+
+    <!-- 6. 評估管理 -->
+    <section id="view-assessments" class="card hidden">
+      <h2>評估管理與代償／痛感追蹤</h2>
+      <div id="assessmentsList"><div class="muted">載入中...</div></div>
+    </section>
+
+    <!-- 7. 訓練計畫 -->
+    <section id="view-plans" class="card hidden">
+      <h2>訓練計畫與下次提醒</h2>
+      <div id="plansList"><div class="muted">載入中...</div></div>
+    </section>
+
+    <!-- 8. 數據分析 -->
+    <section id="view-analytics" class="card hidden">
+      <h2>數據分析</h2>
+      <div id="analyticsContent"><div class="muted">載入中...</div></div>
     </section>
   </div>
 
   <script>
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyJHnTdtjsksbygU-ZzqdyfZ3muEpsrVCceLj3W6lCHeJ87AXqE76F1sQLT7BInm0P7yg/exec';
 
+    const VIEW_TITLES = {
+      dashboard: 'Dashboard',
+      log: '新增課程紀錄',
+      clients: '學員管理',
+      history: '課程紀錄',
+      exercises: '動作資料庫',
+      assessments: '評估管理',
+      plans: '訓練計畫',
+      analytics: '數據分析'
+    };
+
     let systemData = {
       clients: [],
       packages: [],
       logs: [],
-      exercises: []
+      exercises: [],
+      assessments: []
     };
 
     let strengthBlocks = [];
@@ -577,25 +870,64 @@
       loadSystemData();
     });
 
+    function openDrawer() {
+      document.getElementById('sideDrawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('sideDrawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+
+    function selectView(viewName, shouldCloseDrawer = false) {
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      Object.keys(VIEW_TITLES).forEach(name => {
+        const el = document.getElementById(`view-${name}`);
+        if (el) el.classList.toggle('hidden', name !== viewName);
+      });
+      document.getElementById('pageTitle').textContent = VIEW_TITLES[viewName] || '教練管理空間';
+      if (shouldCloseDrawer) closeDrawer();
+    }
+
+    function jumpToLogWithClient(clientId) {
+      document.getElementById('clientSelect').value = clientId;
+      onClientOrTypeChange();
+      selectView('log', false);
+    }
+
     function showToast(msg, type = 'ok') {
       const box = document.getElementById('toastBox');
       box.innerHTML = `<div class="toast ${type}">${msg}</div>`;
       setTimeout(() => { box.innerHTML = ''; }, 4000);
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab').forEach(el => {
-        el.classList.toggle('active', el.dataset.tab === tabName);
-      });
-      ['dashboard', 'log', 'clients', 'history'].forEach(name => {
-        document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tabName);
-      });
+    function updateSidebarCounts() {
+      const clients = systemData.clients || [];
+      const logs = systemData.logs || [];
+      const exercises = systemData.exercises || [];
+      const assessments = systemData.assessments || [];
+      const activePlans = clients.filter(c => c.latest_focus || c.next_reminder);
+
+      document.getElementById('countClients').textContent = clients.length;
+      document.getElementById('countLogs').textContent = logs.length;
+      document.getElementById('countExercises').textContent = exercises.length;
+      document.getElementById('countAssessments').textContent = assessments.length || logs.filter(l => l.service_type !== 'strength').length;
+      document.getElementById('countPlans').textContent = activePlans.length || clients.length;
     }
 
-    function jumpToLogWithClient(clientId) {
-      document.getElementById('clientSelect').value = clientId;
-      onClientOrTypeChange();
-      switchTab('log');
+    async function resetLocalAndReload() {
+      closeDrawer();
+      strengthBlocks = [createStrengthBlock()];
+      massageBlocks = [createMassageBlock()];
+      functionalBlocks = [createFunctionalBlock()];
+      renderAllBlocks();
+      document.getElementById('homework').value = '';
+      document.getElementById('nextReminder').value = '';
+      await loadSystemData();
+      showToast('已重設表單草稿並重新同步雲端資料', 'ok');
     }
 
     function renderDashboard() {
@@ -1118,10 +1450,33 @@
       `).join('');
     }
 
+    async function addLibraryItemFromTab() {
+      const category = document.getElementById('libCategory').value;
+      const name = document.getElementById('libName').value.trim();
+      const target_area = document.getElementById('libArea').value.trim();
+      const cue_or_note = document.getElementById('libNote').value.trim();
+      if (!name) {
+        showToast('請先輸入動作或項目名稱', 'err');
+        return;
+      }
+      await saveExerciseToBackend({
+        exercise_id: 'E' + Date.now().toString().slice(-6),
+        name,
+        category,
+        target_area,
+        cue_or_note
+      });
+      document.getElementById('libName').value = '';
+      document.getElementById('libArea').value = '';
+      document.getElementById('libNote').value = '';
+    }
+
     async function saveExerciseToBackend(newItem) {
       systemData.exercises = systemData.exercises || [];
       systemData.exercises.push(newItem);
       populateExerciseDatalists();
+      renderExercisesTab();
+      updateSidebarCounts();
 
       try {
         await fetch(WEB_APP_URL, {
@@ -1131,7 +1486,112 @@
         });
       } catch (_) {}
 
-      showToast(`已將「${newItem.name}」加入動作庫！`, 'ok');
+      showToast(`已將「${newItem.name}」加入動作資料庫！`, 'ok');
+    }
+
+    function renderExercisesTab() {
+      const box = document.getElementById('exercisesList');
+      const list = systemData.exercises || [];
+      if (list.length === 0) {
+        box.innerHTML = '<div class="muted">尚無動作庫資料</div>';
+        return;
+      }
+      box.innerHTML = list.map(ex => `
+        <div class="client-item">
+          <div>
+            <strong>${escapeHtml(ex.name || '')}</strong>
+            <span class="badge">${escapeHtml(ex.category || 'strength')}</span>
+            <div class="muted">部位：${escapeHtml(ex.target_area || '無')}｜提示：${escapeHtml(ex.cue_or_note || '無')}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAssessmentsTab() {
+      const box = document.getElementById('assessmentsList');
+      const logs = [...(systemData.logs || [])].reverse();
+      const items = logs.filter(l => {
+        const p = safeParseJson(l.details_json || l.details);
+        return l.service_type === 'massage' || l.service_type === 'functional' || p.compensation_notes || p.pain_before || p.pain_after;
+      });
+      if (items.length === 0) {
+        box.innerHTML = '<div class="muted">尚無評估或代償／痛感紀錄</div>';
+        return;
+      }
+      box.innerHTML = items.slice(0, 20).map(l => {
+        const p = safeParseJson(l.details_json || l.details);
+        const painText = (p.pain_before || p.pain_after) ? `痛感 ${p.pain_before || '-'} → ${p.pain_after || '-'}` : '';
+        const compText = p.compensation_notes ? `代償：${p.compensation_notes}` : '';
+        const romText = p.rom_change ? `變化：${p.rom_change}` : '';
+        return `
+          <div class="client-item">
+            <div>
+              <strong>${escapeHtml(l.client_id)}</strong>
+              <span class="badge">${escapeHtml(l.service_type)}</span>
+              <div class="muted">日期：${escapeHtml(String(l.date).slice(0, 10))} ${painText ? '｜' + escapeHtml(painText) : ''}</div>
+              <div class="muted">${escapeHtml([compText, romText, l.next_reminder ? '提醒：' + l.next_reminder : ''].filter(Boolean).join(' ｜ ') || '無補充')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPlansTab() {
+      const box = document.getElementById('plansList');
+      const clients = systemData.clients || [];
+      const logs = systemData.logs || [];
+      if (clients.length === 0) {
+        box.innerHTML = '<div class="muted">尚無學員訓練計畫</div>';
+        return;
+      }
+      box.innerHTML = clients.map(c => {
+        const myLogs = [...logs].filter(l => l.client_id === c.client_id).reverse();
+        const latest = myLogs[0];
+        const p = latest ? safeParseJson(latest.details_json || latest.details) : {};
+        const lastDetail = p.exercises || p.corrective_drills || p.treated_tissues || '尚無上課內容';
+        return `
+          <div class="client-item">
+            <div>
+              <strong>${escapeHtml(c.name)}</strong>
+              <div class="muted">目前焦點：${escapeHtml(c.latest_focus || '無')}</div>
+              <div class="muted">最近課堂：${escapeHtml(String(lastDetail).slice(0, 90))}</div>
+              <div class="muted">下次提醒：${escapeHtml(latest ? (latest.next_reminder || '無') : '無')}</div>
+            </div>
+            <button type="button" class="btn-sm" onclick="jumpToLogWithClient('${escapeJs(c.client_id)}')">＋ 記錄</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAnalyticsTab() {
+      const box = document.getElementById('analyticsContent');
+      const logs = systemData.logs || [];
+      const strCount = logs.filter(l => l.service_type === 'strength').length;
+      const msgCount = logs.filter(l => l.service_type === 'massage').length;
+      const fnCount = logs.filter(l => l.service_type === 'functional').length;
+      const total = logs.length || 1;
+
+      box.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">重訓紀錄數</div>
+            <div class="kpi-val">${strCount}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">運動按摩紀錄數</div>
+            <div class="kpi-val">${msgCount}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">功能性訓練紀錄數</div>
+            <div class="kpi-val">${fnCount}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">重訓佔比</div>
+            <div class="kpi-val">${Math.round((strCount / total) * 100)}%</div>
+          </div>
+        </div>
+        <div class="muted">總計已建立 ${logs.length} 筆課程紀錄（含已完成、已預約與已取消）。</div>
+      `;
     }
 
     /* ---------------- 學員歷史問題回顧 ---------------- */
@@ -1206,13 +1666,20 @@
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || '讀取失敗');
         systemData = json.data;
+        document.getElementById('syncStatusText').textContent = '已連線 Google Sheets 資料庫（即時同步）';
+        updateSidebarCounts();
         renderDashboard();
         renderClientSelect();
         populateExerciseDatalists();
         renderClientInsights();
         renderClientsTab();
         renderHistoryTab();
+        renderExercisesTab();
+        renderAssessmentsTab();
+        renderPlansTab();
+        renderAnalyticsTab();
       } catch (err) {
+        document.getElementById('syncStatusText').textContent = '連線異常，請按重新整理再試';
         showToast('讀取資料失敗：' + err.message, 'err');
       }
     }
@@ -1385,9 +1852,15 @@
 
     function renderHistoryTab() {
       const box = document.getElementById('historyList');
-      const logs = [...(systemData.logs || [])].reverse().slice(0, 15);
+      const kw = (document.getElementById('historyFilterInput')?.value || '').trim().toLowerCase();
+      let logs = [...(systemData.logs || [])].reverse();
+      if (kw) {
+        logs = logs.filter(l => `${l.client_id || ''} ${l.service_type || ''} ${l.status || ''} ${l.homework || ''} ${l.next_reminder || ''}`.toLowerCase().includes(kw));
+      }
+      logs = logs.slice(0, 25);
+
       if (logs.length === 0) {
-        box.innerHTML = '<div class="muted">尚無課程紀錄</div>';
+        box.innerHTML = '<div class="muted">尚無符合的課程紀錄</div>';
         return;
       }
 
