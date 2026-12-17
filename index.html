@@ -254,6 +254,18 @@
       padding: 12px;
       margin-bottom: 12px;
     }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .mode-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #374151;
+    }
+    .mode-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
     input, select, textarea {
@@ -545,7 +557,7 @@
       <div id="assessmentsList"><div class="muted">載入中...</div></div>
     </section>
 
-    <!-- 7. 訓練計畫（資料庫抓取＋儲存＋內建 16 週增肌計算機＋可收合整週期） -->
+    <!-- 7. 訓練計畫（串接 CycleTemplates + 2.5 kg 最小增量進位 + 可收合整週期） -->
     <section id="view-plans" class="card hidden">
       <div class="sheet-head">
         <h2>訓練計畫</h2>
@@ -558,7 +570,7 @@
       <div class="grid-2">
         <div class="field"><label>對象學員</label><select id="planClientSelect" onchange="onPlanClientChange(this.value)"></select></div>
         <div class="field">
-          <label>選擇週期模組</label>
+          <label>訓練法（讀取 CycleTemplates）</label>
           <select id="planModuleSelect" onchange="applyPlanModule(this.value)">
             <option value="16w-hypertrophy">16 週增肌週期</option>
             <option value="pyramid-set">金字塔訓練法</option>
@@ -570,32 +582,41 @@
       <div class="field"><label>週數（可改）</label><input type="number" id="planWeeksInput" min="1" max="52" onchange="rebuildWeekCardsFromInput()" /></div>
 
       <div class="calc-box">
-        <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">16 週增肌負荷計算機</div>
-        <div class="grid-3">
-          <div class="field" style="margin-bottom:8px;">
-            <label>起算重量 (kg)</label>
-            <input type="number" id="calcStartWeight" value="40" step="0.5" min="0" />
-          </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>每週遞增 (kg)</label>
-            <input type="number" id="calcStepWeight" value="2.5" step="0.5" min="0" />
-          </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>每週組數</label>
-            <input type="number" id="calcSets" value="3" min="1" max="12" />
-          </div>
+        <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">1RM 週期負荷計算機（依 CycleTemplates 與最小增量）</div>
+        <div class="mode-switch">
+          <button type="button" id="modeEstBtn" class="mode-btn active" onclick="set1RMMode('est')">估算 1RM</button>
+          <button type="button" id="modeKnownBtn" class="mode-btn" onclick="set1RMMode('known')">已知 1RM</button>
         </div>
+
         <div class="grid-2">
           <div class="field" style="margin-bottom:8px;">
-            <label>目標次數區間</label>
-            <input type="text" id="calcReps" value="8–12 下" />
+            <label>主項動作名稱</label>
+            <input type="text" id="calcLiftName" value="深蹲 / 臥推" oninput="updateEstimated1RMPreview()" />
           </div>
           <div class="field" style="margin-bottom:8px;">
-            <label>每幾週安排減量（0=無）</label>
-            <input type="number" id="calcDeloadEvery" value="8" min="0" max="24" />
+            <label>槓片最小增量 (kg，兩側各1.25填2.5)</label>
+            <input type="number" id="calcIncrementKg" value="2.5" step="0.5" min="0.5" oninput="updateEstimated1RMPreview()" />
           </div>
         </div>
-        <button type="button" class="btn btn-accent" style="width:100%;" onclick="runBuiltInCalculatorToWeeks()">計算並帶入整個週期</button>
+
+        <div id="estModeFields" class="grid-2">
+          <div class="field" style="margin-bottom:8px;">
+            <label>輸入重量 (kg)</label>
+            <input type="number" id="calcSampleWeight" value="60" step="0.5" min="0" oninput="updateEstimated1RMPreview()" />
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>完成次數 (reps)</label>
+            <input type="number" id="calcSampleReps" value="12" min="1" max="20" oninput="updateEstimated1RMPreview()" />
+          </div>
+        </div>
+
+        <div id="knownModeFields" class="field hidden" style="margin-bottom:8px;">
+          <label>已知 1RM (kg)</label>
+          <input type="number" id="calcDirect1RM" value="90" step="0.5" min="0" oninput="updateEstimated1RMPreview()" />
+        </div>
+
+        <div id="calc1RMPreview" class="muted" style="margin-bottom:8px;font-weight:600;color:#0f766e;">估算 1RM：84 kg</div>
+        <button type="button" class="btn btn-accent" style="width:100%;" onclick="runBuiltInCalculatorToWeeks()">推算並帶入週期</button>
       </div>
 
       <div class="field"><label>計畫總備註（可改）</label><textarea id="planNoteInput" oninput="activePlan.note = this.value"></textarea></div>
@@ -618,7 +639,7 @@
   </div>
 
   <script>
-    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyJHnTdtjsksbygU-ZzqdyfZ3muEpsrVCceLj3W6lCHeJ87AXqE76F1sQLT7BInm0P7yg/exec';
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxQsXxwsv7NKiP0abP6eNWBTngo4bz9gnuI1eg8Wvokxb9OVdkgjgCnxyQATmAAhep8qQ/exec';
     const LOCAL_PLANS_KEY = 'coach_system_saved_plans_v1';
 
     const VIEW_TITLES = {
@@ -632,41 +653,66 @@
       analytics: '數據分析'
     };
 
-    const PLAN_MODULES = {
+    const FALLBACK_MODULES = {
       '16w-hypertrophy': {
         name: '16 週增肌週期',
         weeks: 16,
-        note: '使用內建 16 週增肌計算機推算各週負荷，可依學員實際表現微調',
-        phaseByWeek: (w) => {
-          if (w <= 4) return { phase: '第 1 階段：適應與動作控制', focus: '8–12 下｜RPE 6–7｜建立穩固動作軌跡與肌腱適應' };
-          if (w <= 10) return { phase: '第 2 階段：肌肥大累積', focus: '8–12 下｜RPE 7–8.5｜逐步增加有效組數與訓練容量' };
-          if (w <= 14) return { phase: '第 3 階段：進階負荷衝刺', focus: '6–10 下｜RPE 8–9｜提升主項重量與關鍵肌群張力時間' };
-          if (w === 15) return { phase: '第 4 階段：高強度收尾', focus: '5–8 下｜RPE 8–9｜檢視個人代表動作負荷表現' };
-          return { phase: '第 16 週：減量與成果回顧', focus: '降低總量／RPE 6–7｜整理前後數據做階段成果發表' };
-        }
+        note: '依 1RM 百分比與最小增量自動推算各週實作重量',
+        rows: [
+          { week: 1, phase: '基礎適應期', pct: 0.60, sets: 3, reps: '15 下', rpe: 'RPE 6–7' },
+          { week: 2, phase: '基礎適應期', pct: 0.63, sets: 3, reps: '15 下', rpe: 'RPE 7' },
+          { week: 3, phase: '基礎適應期', pct: 0.67, sets: 3, reps: '12 下', rpe: 'RPE 7' },
+          { week: 4, phase: '基礎適應期', pct: 0.70, sets: 3, reps: '12 下', rpe: 'RPE 7' },
+          { week: 5, phase: '肌肥大期', pct: 0.75, sets: 3, reps: '10 下', rpe: 'RPE 7' },
+          { week: 6, phase: '肌肥大期', pct: 0.77, sets: 3, reps: '10 下', rpe: 'RPE 7' },
+          { week: 7, phase: '肌肥大期', pct: 0.80, sets: 3, reps: '8 下', rpe: 'RPE 7' },
+          { week: 8, phase: '減量週', pct: 0.65, sets: 2, reps: '8 下', rpe: 'RPE 5' },
+          { week: 9, phase: '基礎肌力期', pct: 0.82, sets: 3, reps: '6 下', rpe: 'RPE 7–8' },
+          { week: 10, phase: '基礎肌力期', pct: 0.84, sets: 3, reps: '6 下', rpe: 'RPE 7–8' },
+          { week: 11, phase: '基礎肌力期', pct: 0.85, sets: 3, reps: '5 下', rpe: 'RPE 7–8' },
+          { week: 12, phase: '減量週', pct: 0.70, sets: 2, reps: '5 下', rpe: 'RPE 5' },
+          { week: 13, phase: '最大肌力期', pct: 0.88, sets: 3, reps: '4 下', rpe: 'RPE 8' },
+          { week: 14, phase: '最大肌力期', pct: 0.90, sets: 3, reps: '3 下', rpe: 'RPE 8–9' },
+          { week: 15, phase: '峰值調整期', pct: 0.93, sets: 3, reps: '2 下', rpe: 'RPE 9' },
+          { week: 16, phase: '測驗週', pct: 1.00, sets: 1, reps: '1 下', rpe: 'RPE 10' }
+        ]
       },
       'pyramid-set': {
         name: '金字塔訓練法',
         weeks: 4,
-        note: '每組依次數遞減、重量遞增，保留 1–2 下餘裕（RIR 1–2）',
-        phaseByWeek: (w) => ({
-          phase: `金字塔週次 W${w}`,
-          focus: '12下(RPE6) → 10下(RPE7) → 8下(RPE8) → 6下(RPE8.5)'
-        })
+        note: '依 1RM 百分比遞增重量、遞減次數',
+        rows: [
+          { week: 1, phase: '暖身與建立張力', pct: 0.65, sets: 1, reps: '12 下', rpe: 'RPE 6' },
+          { week: 1, phase: '中強度累積', pct: 0.72, sets: 1, reps: '10 下', rpe: 'RPE 7' },
+          { week: 1, phase: '高強度刺激', pct: 0.78, sets: 1, reps: '8 下', rpe: 'RPE 8' },
+          { week: 1, phase: '峰值負荷組', pct: 0.83, sets: 1, reps: '6 下', rpe: 'RPE 8.5' },
+          { week: 2, phase: '暖身與建立張力', pct: 0.67, sets: 1, reps: '12 下', rpe: 'RPE 6' },
+          { week: 2, phase: '中強度累積', pct: 0.74, sets: 1, reps: '10 下', rpe: 'RPE 7' },
+          { week: 2, phase: '高強度刺激', pct: 0.80, sets: 1, reps: '8 下', rpe: 'RPE 8' },
+          { week: 2, phase: '峰值負荷組', pct: 0.85, sets: 1, reps: '6 下', rpe: 'RPE 8.5' },
+          { week: 3, phase: '暖身與建立張力', pct: 0.70, sets: 1, reps: '12 下', rpe: 'RPE 6.5' },
+          { week: 3, phase: '中強度累積', pct: 0.76, sets: 1, reps: '10 下', rpe: 'RPE 7.5' },
+          { week: 3, phase: '高強度刺激', pct: 0.82, sets: 1, reps: '8 下', rpe: 'RPE 8.5' },
+          { week: 3, phase: '峰值負荷組', pct: 0.87, sets: 1, reps: '5 下', rpe: 'RPE 9' },
+          { week: 4, phase: '減量與技術調整', pct: 0.60, sets: 3, reps: '10 下', rpe: 'RPE 5–6' }
+        ]
       },
       'custom-weeks': {
         name: '自訂週數',
         weeks: 8,
-        note: '可依學員課表頻率自由調整週數與每週內容',
-        phaseByWeek: (w) => ({
-          phase: `自訂第 ${w} 週`,
-          focus: '輸入本週訓練重點、主要動作或容量目標'
-        })
+        note: '可自訂週數並套用 1RM 百分比推算',
+        rows: [
+          { week: 1, phase: '自訂第 1 週', pct: 0.65, sets: 3, reps: '10 下', rpe: 'RPE 7' },
+          { week: 2, phase: '自訂第 2 週', pct: 0.70, sets: 3, reps: '10 下', rpe: 'RPE 7' },
+          { week: 3, phase: '自訂第 3 週', pct: 0.75, sets: 3, reps: '8 下', rpe: 'RPE 7.5' },
+          { week: 4, phase: '自訂第 4 週', pct: 0.80, sets: 3, reps: '8 下', rpe: 'RPE 8' }
+        ]
       }
     };
 
+    let calcMode1RM = 'est';
     let activePlan = { planId: '', clientId: '', moduleId: '16w-hypertrophy', weeks: 16, note: '', weekItems: [] };
-    let systemData = { clients: [], packages: [], logs: [], exercises: [], assessments: [], plans: [] };
+    let systemData = { clients: [], packages: [], logs: [], exercises: [], assessments: [], plans: [], cycleTemplates: [] };
     let strengthBlocks = [];
     let massageBlocks = [];
     let functionalBlocks = [];
@@ -686,12 +732,109 @@
       strengthBlocks = [createStrengthBlock()];
       massageBlocks = [createMassageBlock()];
       functionalBlocks = [createFunctionalBlock()];
+      rebuildModuleSelectFromDB();
       applyPlanModule('16w-hypertrophy');
       runBuiltInCalculatorToWeeks(false);
       renderAllBlocks();
       toggleTypeFields();
       loadSystemData();
     });
+
+    function getModuleMap() {
+      const map = {};
+      Object.entries(FALLBACK_MODULES).forEach(([id, mod]) => {
+        map[id] = {
+          id,
+          name: mod.name,
+          weeks: mod.weeks,
+          note: mod.note,
+          rows: mod.rows.map(r => ({ ...r }))
+        };
+      });
+
+      const dbRows = Array.isArray(systemData.cycleTemplates) ? systemData.cycleTemplates : [];
+      const grouped = {};
+      dbRows.forEach(r => {
+        const tid = String(r.template_id || '').trim();
+        if (!tid) return;
+        if (!grouped[tid]) {
+          grouped[tid] = {
+            id: tid,
+            name: String(r.template_name || tid).trim(),
+            weeks: Number(r.total_weeks) || 16,
+            note: `資料庫範本：${String(r.template_name || tid).trim()}`,
+            rows: []
+          };
+        }
+        const tWeeks = Number(r.total_weeks);
+        if (tWeeks > 0) grouped[tid].weeks = tWeeks;
+        grouped[tid].rows.push({
+          week: Number(r.week) || 1,
+          phase: String(r.phase || `第 ${r.week || 1} 週`).trim(),
+          pct: Number(r.pct) || 0,
+          sets: Number(r.sets) || 3,
+          reps: String(r.reps || '10 下').trim(),
+          rpe: String(r.rpe || '').trim()
+        });
+      });
+
+      Object.entries(grouped).forEach(([tid, mod]) => {
+        mod.rows.sort((a, b) => a.week - b.week);
+        const maxWeekInRows = Math.max(...mod.rows.map(x => x.week), 1);
+        if (!mod.weeks || mod.weeks < maxWeekInRows) mod.weeks = maxWeekInRows;
+        map[tid] = mod;
+      });
+
+      return map;
+    }
+
+    function rebuildModuleSelectFromDB() {
+      const sel = document.getElementById('planModuleSelect');
+      if (!sel) return;
+      const prev = sel.value;
+      const map = getModuleMap();
+      sel.innerHTML = Object.values(map)
+        .map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`)
+        .join('');
+      if (prev && map[prev]) sel.value = prev;
+      else if (map['16w-hypertrophy']) sel.value = '16w-hypertrophy';
+    }
+
+    function set1RMMode(mode) {
+      calcMode1RM = mode;
+      document.getElementById('modeEstBtn').classList.toggle('active', mode === 'est');
+      document.getElementById('modeKnownBtn').classList.toggle('active', mode === 'known');
+      document.getElementById('estModeFields').classList.toggle('hidden', mode !== 'est');
+      document.getElementById('knownModeFields').classList.toggle('hidden', mode !== 'known');
+      updateEstimated1RMPreview();
+    }
+
+    function roundToIncrement(weight, step) {
+      const inc = Number(step) > 0 ? Number(step) : 2.5;
+      return Math.round((Number(weight) || 0) / inc) * inc;
+    }
+
+    function getEffective1RM() {
+      if (calcMode1RM === 'known') {
+        return Number(document.getElementById('calcDirect1RM')?.value) || 0;
+      }
+      const w = Number(document.getElementById('calcSampleWeight')?.value) || 0;
+      const r = Number(document.getElementById('calcSampleReps')?.value) || 1;
+      if (w <= 0) return 0;
+      return Math.round(w * (1 + r / 30) * 10) / 10;
+    }
+
+    function updateEstimated1RMPreview() {
+      const liftName = (document.getElementById('calcLiftName')?.value || '主項動作').trim();
+      const step = Number(document.getElementById('calcIncrementKg')?.value) || 2.5;
+      const rm1 = getEffective1RM();
+      const box = document.getElementById('calc1RMPreview');
+      if (box) {
+        box.textContent = rm1 > 0
+          ? `${liftName} 採用 1RM：${rm1} kg（最小增量 ${step} kg，自動四捨五入上槓）`
+          : '請輸入重量與次數或已知 1RM';
+      }
+    }
 
     function getLocalPlans() {
       try { return JSON.parse(localStorage.getItem(LOCAL_PLANS_KEY) || '[]'); } catch (_) { return []; }
@@ -778,25 +921,42 @@
     }
 
     function buildWeekItems(moduleId, weeksCount) {
-      const tpl = PLAN_MODULES[moduleId] || PLAN_MODULES['16w-hypertrophy'];
+      const map = getModuleMap();
+      const tpl = map[moduleId] || map['16w-hypertrophy'];
       const n = Math.max(1, Math.min(52, Number(weeksCount) || tpl.weeks));
       const items = [];
       for (let w = 1; w <= n; w++) {
-        const info = tpl.phaseByWeek(w);
-        items.push({ week: w, phase: info.phase, focus: info.focus, collapsed: w > 2 });
+        const matchedRows = tpl.rows.filter(r => r.week === w);
+        const fallbackRow = tpl.rows[(w - 1) % tpl.rows.length] || { phase: `第 ${w} 週`, pct: 0.7, sets: 3, reps: '10 下', rpe: '' };
+        const useRows = matchedRows.length > 0 ? matchedRows : [fallbackRow];
+        const summaryParts = useRows.map(r => {
+          const pctStr = r.pct > 0 ? `${Math.round(r.pct * 100)}% 1RM` : '自訂負荷';
+          const rpeStr = r.rpe ? `｜${r.rpe}` : '';
+          return `${pctStr} × ${r.sets} 組 × ${r.reps}${rpeStr}`;
+        });
+        items.push({
+          week: w,
+          phase: useRows[0].phase || `第 ${w} 週`,
+          focus: summaryParts.join(' ／ '),
+          collapsed: w > 2
+        });
       }
       return items;
     }
 
     function applyPlanModule(moduleId) {
-      const tpl = PLAN_MODULES[moduleId] || PLAN_MODULES['16w-hypertrophy'];
-      const curWeeks = moduleId === 'custom-weeks' ? (Number(document.getElementById('planWeeksInput')?.value) || tpl.weeks) : tpl.weeks;
+      const map = getModuleMap();
+      const tpl = map[moduleId] || map['16w-hypertrophy'];
+      const curWeeks = moduleId === 'custom-weeks'
+        ? (Number(document.getElementById('planWeeksInput')?.value) || tpl.weeks)
+        : tpl.weeks;
       activePlan.moduleId = moduleId;
       activePlan.weeks = curWeeks;
       activePlan.note = tpl.note;
       activePlan.weekItems = buildWeekItems(moduleId, curWeeks);
       document.getElementById('planWeeksInput').value = curWeeks;
       document.getElementById('planNoteInput').value = activePlan.note;
+      updateEstimated1RMPreview();
       renderCycleWeeks();
     }
 
@@ -808,32 +968,43 @@
     }
 
     function runBuiltInCalculatorToWeeks(notify = true) {
-      const n = Math.max(1, Math.min(52, Number(document.getElementById('planWeeksInput')?.value) || activePlan.weeks || 16));
-      const startW = Number(document.getElementById('calcStartWeight')?.value) || 0;
-      const stepW = Number(document.getElementById('calcStepWeight')?.value) || 0;
-      const sets = Math.max(1, Number(document.getElementById('calcSets')?.value) || 3);
-      const reps = (document.getElementById('calcReps')?.value || '8–12 下').trim();
-      const deloadEvery = Math.max(0, Number(document.getElementById('calcDeloadEvery')?.value) || 0);
+      updateEstimated1RMPreview();
+      const moduleId = document.getElementById('planModuleSelect')?.value || activePlan.moduleId || '16w-hypertrophy';
+      const map = getModuleMap();
+      const tpl = map[moduleId] || map['16w-hypertrophy'];
+      const n = Math.max(1, Math.min(52, Number(document.getElementById('planWeeksInput')?.value) || activePlan.weeks || tpl.weeks));
+      const rm1 = getEffective1RM();
+      const step = Number(document.getElementById('calcIncrementKg')?.value) || 2.5;
+      const liftName = (document.getElementById('calcLiftName')?.value || '主項動作').trim();
 
+      activePlan.moduleId = moduleId;
       activePlan.weeks = n;
-      const tpl = PLAN_MODULES[activePlan.moduleId] || PLAN_MODULES['16w-hypertrophy'];
       activePlan.weekItems = [];
+
       for (let w = 1; w <= n; w++) {
-        const baseInfo = tpl.phaseByWeek(w);
-        const isDeload = deloadEvery > 0 && w % deloadEvery === 0;
-        const rawWeight = isDeload ? startW * 0.75 : startW + stepW * (w - 1);
-        const calcW = Math.round(rawWeight * 2) / 2;
-        const calcSets = isDeload ? Math.max(2, sets - 1) : sets;
-        const tag = isDeload ? '（減量週）' : '';
+        const matchedRows = tpl.rows.filter(r => r.week === w);
+        const fallbackRow = tpl.rows[(w - 1) % tpl.rows.length] || { phase: `第 ${w} 週`, pct: 0.7, sets: 3, reps: '10 下', rpe: '' };
+        const useRows = matchedRows.length > 0 ? matchedRows : [fallbackRow];
+
+        const detailText = useRows.map(r => {
+          const pctLabel = r.pct > 0 ? `${Math.round(r.pct * 100)}% 1RM` : '自訂負荷';
+          const weightText = (rm1 > 0 && r.pct > 0)
+            ? `${roundToIncrement(rm1 * r.pct, step)} kg（${pctLabel}）`
+            : pctLabel;
+          const rpeText = r.rpe ? `｜${r.rpe}` : '';
+          return `${weightText} × ${r.sets} 組 × ${r.reps}${rpeText}`;
+        }).join(' ／ ');
+
         activePlan.weekItems.push({
           week: w,
-          phase: `${baseInfo.phase}${tag}`,
-          focus: `建議負荷 ${calcW} kg × ${calcSets} 組 × ${reps}｜${baseInfo.focus}`,
+          phase: `第 ${w} 週｜${useRows[0].phase}`,
+          focus: `${liftName}：${detailText}`,
           collapsed: w > 2
         });
       }
+
       renderCycleWeeks();
-      if (notify) showToast(`已計算並帶入 ${n} 週訓練內容`, 'ok');
+      if (notify) showToast(`已套用「${tpl.name}」並以 ${step} kg 增量推算 ${n} 週課表`, 'ok');
     }
 
     function setAllWeeksCollapsed(collapsed) {
@@ -1383,6 +1554,7 @@
         if (!json.ok) throw new Error(json.error || '讀取失敗');
         systemData = json.data;
         document.getElementById('syncStatusText').textContent = '已連線 Google Sheets 資料庫（即時同步）';
+        rebuildModuleSelectFromDB();
         updateSidebarCounts();
         renderDashboard();
         renderClientSelect();
