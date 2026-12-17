@@ -423,7 +423,7 @@
       <h1 id="pageTitle" class="topbar-title">Dashboard</h1>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="btn btn-secondary" onclick="loadSystemData()">重新整理</button>
+      <button type="button" id="refreshBtn" class="btn btn-secondary" onclick="loadSystemData()">重新整理</button>
       <button type="button" class="btn btn-accent" onclick="selectView('log', false)">＋ 新增課程</button>
     </div>
   </header>
@@ -442,29 +442,29 @@
           </select>
         </div>
         <div id="dashSelectedClientBox" class="calc-box" style="margin-bottom:0;">
-          <div class="muted">請先點右上角「重新整理」或到「學員管理」新增學員。</div>
+          <div class="muted">尚未取得學員資料，可按右上角「重新整理」或先到「學員管理」新增學員。</div>
         </div>
       </div>
 
       <div class="card">
         <h2>營運與堂數總覽</h2>
         <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-label">在籍學員</div><div class="kpi-val" id="kpiClients">-</div></div>
-          <div class="kpi-box"><div class="kpi-label">剩餘總堂數</div><div class="kpi-val" id="kpiRemaining">-</div></div>
-          <div class="kpi-box"><div class="kpi-label">已完成課程</div><div class="kpi-val" id="kpiCompleted">-</div></div>
-          <div class="kpi-box"><div class="kpi-label">低堂數提醒（≤2堂）</div><div class="kpi-val" id="kpiLowPkg">-</div></div>
+          <div class="kpi-box"><div class="kpi-label">在籍學員</div><div class="kpi-val" id="kpiClients">0</div></div>
+          <div class="kpi-box"><div class="kpi-label">剩餘總堂數</div><div class="kpi-val" id="kpiRemaining">0</div></div>
+          <div class="kpi-box"><div class="kpi-label">已完成課程</div><div class="kpi-val" id="kpiCompleted">0</div></div>
+          <div class="kpi-box"><div class="kpi-label">低堂數提醒（≤2堂）</div><div class="kpi-val" id="kpiLowPkg">0</div></div>
         </div>
         <div style="font-size:0.88rem;font-weight:700;margin-bottom:4px;">已完成課型分佈</div>
         <div class="bar-wrap"><div id="typeBarFill" class="bar-fill" style="width:0%;"></div></div>
-        <div id="typeBreakdownText" class="muted">載入中...</div>
+        <div id="typeBreakdownText" class="muted">重訓 0 堂｜運動按摩 0 堂｜功能性訓練 0 堂</div>
       </div>
       <div class="card">
         <h2>續約與堂數提醒</h2>
-        <div id="lowPkgList"><div class="muted">載入中...</div></div>
+        <div id="lowPkgList"><div class="muted">尚無低堂數提醒</div></div>
       </div>
       <div class="card">
         <h2>全部學員快速帶入與焦點</h2>
-        <div id="dashQuickClients"><div class="muted">載入中...</div></div>
+        <div id="dashQuickClients"><div class="muted">尚無學員資料</div></div>
       </div>
     </section>
 
@@ -572,14 +572,14 @@
       <button type="button" id="addClientBtn" class="btn btn-primary" style="margin-bottom:18px;" onclick="addClientFromTab()">＋ 新增學員</button>
 
       <h2>學員管理與方案剩餘堂數</h2>
-      <div id="clientsList"><div class="muted">載入中...</div></div>
+      <div id="clientsList"><div class="muted">尚無學員資料</div></div>
     </section>
 
     <!-- 4. 課程紀錄 -->
     <section id="view-history" class="card hidden">
       <h2>課程紀錄</h2>
       <div class="field"><input type="text" id="historyFilterInput" oninput="renderHistoryTab()" placeholder="搜尋學員編號、課型或功課／提醒..." /></div>
-      <div id="historyList"><div class="muted">載入中...</div></div>
+      <div id="historyList"><div class="muted">尚無課程紀錄</div></div>
     </section>
 
     <!-- 5. 動作資料庫 -->
@@ -599,13 +599,13 @@
       <div class="field"><label>動作或項目名稱</label><input type="text" id="libName" placeholder="例：槓鈴臥推、單腳 RDL" /></div>
       <div class="field"><label>提示／備註</label><input type="text" id="libNote" placeholder="例：肩胛後收下沉、重心放前腳跟" /></div>
       <button type="button" class="btn btn-primary" style="margin-bottom:14px;" onclick="addLibraryItemFromTab()">＋ 加入動作資料庫</button>
-      <div id="exercisesList"><div class="muted">載入中...</div></div>
+      <div id="exercisesList"><div class="muted">尚無動作庫資料</div></div>
     </section>
 
     <!-- 6. 評估管理 -->
     <section id="view-assessments" class="card hidden">
       <h2>評估管理與代償／痛感追蹤</h2>
-      <div id="assessmentsList"><div class="muted">載入中...</div></div>
+      <div id="assessmentsList"><div class="muted">尚無評估或代償／痛感紀錄</div></div>
     </section>
 
     <!-- 7. 訓練計畫 -->
@@ -685,7 +685,7 @@
       <div class="field"><label>篩選重訓動作（選「全部」看總容量）</label><select id="trendExerciseSelect" onchange="renderStrengthProgressChart()"></select></div>
       <div id="strengthProgressBox" class="card" style="background:#f8fafc;margin-bottom:12px;"></div>
       <div id="trendChartBox" class="card" style="background:#f8fafc;margin-bottom:12px;"></div>
-      <div id="analyticsContent"><div class="muted">載入中...</div></div>
+      <div id="analyticsContent"><div class="muted">尚無統計資料</div></div>
     </section>
   </div>
 
@@ -788,6 +788,7 @@
       runBuiltInCalculatorToWeeks(false);
       renderAllBlocks();
       toggleTypeFields();
+      renderDashboard();
       loadSystemData();
     });
 
@@ -827,13 +828,7 @@
       btn.disabled = true;
       btn.textContent = '新增中...';
 
-      const newClient = {
-        client_id: clientId,
-        name,
-        status,
-        latest_focus: latestFocus
-      };
-
+      const newClient = { client_id: clientId, name, status, latest_focus: latestFocus };
       const newPkg = pkgSessions > 0 ? {
         package_id: 'PKG' + Date.now().toString().slice(-6),
         client_id: clientId,
@@ -882,15 +877,8 @@
     function getModuleMap() {
       const map = {};
       Object.entries(FALLBACK_MODULES).forEach(([id, mod]) => {
-        map[id] = {
-          id,
-          name: mod.name,
-          weeks: mod.weeks,
-          note: mod.note,
-          rows: mod.rows.map(r => ({ ...r }))
-        };
+        map[id] = { id, name: mod.name, weeks: mod.weeks, note: mod.note, rows: mod.rows.map(r => ({ ...r })) };
       });
-
       const dbRows = Array.isArray(systemData.cycleTemplates) ? systemData.cycleTemplates : [];
       const grouped = {};
       dbRows.forEach(r => {
@@ -908,14 +896,12 @@
           rpe: String(r.rpe || '').trim()
         });
       });
-
       Object.entries(grouped).forEach(([tid, mod]) => {
         mod.rows.sort((a, b) => a.week - b.week);
         const maxWeekInRows = Math.max(...mod.rows.map(x => x.week), 1);
         if (!mod.weeks || mod.weeks < maxWeekInRows) mod.weeks = maxWeekInRows;
         map[tid] = mod;
       });
-
       return map;
     }
 
@@ -1001,10 +987,7 @@
       for (let w = 1; w <= n; w++) {
         const matchedRows = tpl.rows.filter(r => r.week === w);
         const fallbackRow = tpl.rows[(w - 1) % tpl.rows.length] || { phase: `第 ${w} 週`, pct: 0.7, sets: 3, reps: '10 下', rpe: '' }; const useRows = matchedRows.length > 0 ? matchedRows : [fallbackRow]; const summaryParts = useRows.map(r => { const pctStr = r.pct > 0 ? `${Math.round(r.pct * 100)}% 1RM` : '自訂負荷';
-          const rpeStr = r.rpe ? `｜${r.rpe}` : ''; return `${pctStr} × ${r.sets} 組 × ${r.reps}${rpeStr}`; }); items.push({ week: w, phase: useRows[0].phase \vert{}\vert{} `第 ${w} 週`,
-          focus: summaryParts.join(' ／ '),
-          collapsed: w > 2
-        });
+          const rpeStr = r.rpe ? `｜${r.rpe}` : ''; return `${pctStr} × ${r.sets} 組 × ${r.reps}${rpeStr}`; }); items.push({ week: w, phase: useRows[0].phase \vert{}\vert{} `第 ${w} 週`, focus: summaryParts.join(' ／ '), collapsed: w > 2 });
       }
       return items;
     }
@@ -1123,49 +1106,7 @@
     }
     function showToast(msg, type = 'ok') {
       const box = document.getElementById('toastBox');
-      box.innerHTML = `<div class="toast ${type}">${msg}</div>`;
-      setTimeout(() => { box.innerHTML = ''; }, 4000);
-    }
-    function updateSidebarCounts() {
-      const clients = systemData.clients || [];
-      const logs = systemData.logs || [];
-      const exercises = systemData.exercises || [];
-      const assessments = systemData.assessments || [];
-      const plans = mergePlansList();
-      document.getElementById('countClients').textContent = clients.length;
-      document.getElementById('countLogs').textContent = logs.length;
-      document.getElementById('countExercises').textContent = exercises.length;
-      document.getElementById('countAssessments').textContent = assessments.length || logs.filter(l => l.service_type !== 'strength').length;
-      document.getElementById('countPlans').textContent = plans.length || clients.length;
-    }
-    async function resetLocalAndReload() {
-      closeDrawer();
-      strengthBlocks = [createStrengthBlock()];
-      massageBlocks = [createMassageBlock()];
-      functionalBlocks = [createFunctionalBlock()];
-      renderAllBlocks();
-      document.getElementById('homework').value = '';
-      document.getElementById('nextReminder').value = '';
-      await loadSystemData();
-      showToast('已重設草稿並重新同步雲端資料', 'ok');
-    }
-
-    function renderSelectedClientCard() {
-      const sel = document.getElementById('dashClientSelect');
-      const box = document.getElementById('dashSelectedClientBox');
-      if (!sel || !box) return;
-      const clients = systemData.clients || [];
-      const pkgs = systemData.packages || [];
-      const logs = systemData.logs || [];
-      const cid = sel.value;
-      const client = clients.find(c => String(c.client_id) === String(cid));
-      if (!client) {
-        box.innerHTML = '<div class="muted">目前沒有可選擇的學員，請先到「學員管理」新增學員或按「重新整理」。</div>';
-        return;
-      }
-      const myPkgs = pkgs.filter(p => String(p.client_id) === String(client.client_id));
-      const pkgText = myPkgs.length > 0
-        ? myPkgs.map(p => `${p.service_type}：剩 ${p.remaining_sessions}/${p.total_sessions} 堂`).join('、')
+      box.innerHTML = `<div class="toast ${type}">${msg}</div>`; setTimeout(() => { box.innerHTML = ''; }, 4500); } function updateSidebarCounts() { const clients = systemData.clients \vert{}\vert{} []; const logs = systemData.logs \vert{}\vert{} []; const exercises = systemData.exercises \vert{}\vert{} []; const assessments = systemData.assessments \vert{}\vert{} []; const plans = mergePlansList(); document.getElementById('countClients').textContent = clients.length; document.getElementById('countLogs').textContent = logs.length; document.getElementById('countExercises').textContent = exercises.length; document.getElementById('countAssessments').textContent = assessments.length \vert{}\vert{} logs.filter(l => l.service_type !== 'strength').length; document.getElementById('countPlans').textContent = plans.length \vert{}\vert{} clients.length; } async function resetLocalAndReload() { closeDrawer(); strengthBlocks = [createStrengthBlock()]; massageBlocks = [createMassageBlock()]; functionalBlocks = [createFunctionalBlock()]; renderAllBlocks(); document.getElementById('homework').value = ''; document.getElementById('nextReminder').value = ''; await loadSystemData(); showToast('已重設草稿並重新同步雲端資料', 'ok'); }  function renderSelectedClientCard() { const sel = document.getElementById('dashClientSelect'); const box = document.getElementById('dashSelectedClientBox'); if (!sel \vert{}\vert{} !box) return; const clients = systemData.clients \vert{}\vert{} []; const pkgs = systemData.packages \vert{}\vert{} []; const logs = systemData.logs \vert{}\vert{} []; const cid = sel.value; const client = clients.find(c => String(c.client_id) === String(cid)); if (!client) { box.innerHTML = '<div class="muted">目前沒有可選擇的學員，請先到「學員管理」新增學員或按「重新整理」。</div>'; return; } const myPkgs = pkgs.filter(p => String(p.client_id) === String(client.client_id)); const pkgText = myPkgs.length > 0 ? myPkgs.map(p => `${p.service_type}：剩 ${p.remaining_sessions}/${p.total_sessions} 堂`).join('、')
         : '尚無扣款方案';
       const myLogs = logs.filter(l => String(l.client_id) === String(client.client_id));
       const lastLog = [...myLogs].reverse()[0];
@@ -1219,8 +1160,7 @@
       const msgCount = completedLogs.filter(l => l.service_type === 'massage').length;
       const fnCount = completedLogs.filter(l => l.service_type === 'functional').length;
       const totalType = strCount + msgCount + fnCount;
-      document.getElementById('typeBarFill').style.width = `${totalType > 0 ? Math.round((strCount / totalType) * 100) : 0}%`;
-      document.getElementById('typeBreakdownText').textContent = `重訓 ${strCount} 堂｜運動按摩 ${msgCount} 堂｜功能性訓練 ${fnCount} 堂`;
+      document.getElementById('typeBarFill').style.width = `${totalType > 0 ? Math.round((strCount / totalType) * 100) : 0}\%`; document.getElementById('typeBreakdownText').textContent = `重訓 ${strCount} 堂｜運動按摩 ${msgCount} 堂｜功能性訓練 ${fnCount} 堂`;
 
       const lowBox = document.getElementById('lowPkgList');
       lowBox.innerHTML = lowPkgs.length === 0
@@ -1228,299 +1168,4 @@
         : lowPkgs.map(p => {
             const client = clients.find(c => c.client_id === p.client_id);
             const cName = client ? client.name : p.client_id;
-            return `<div class="client-item"><div><strong>${escapeHtml(cName)}</strong><span class="alert-pill">剩 ${p.remaining_sessions} 堂</span><div class="muted">${escapeHtml(p.package_id)}｜${escapeHtml(p.service_type)}</div></div><button type="button" class="btn-sm" onclick="jumpToLogWithClient('${escapeJs(p.client_id)}')">＋ 記錄</button></div>`;
-          }).join('');
-
-      const quickBox = document.getElementById('dashQuickClients');
-      quickBox.innerHTML = clients.length === 0
-        ? '<div class="muted">尚無學員資料</div>'
-        : clients.map(c => {
-            const myPkgs = pkgs.filter(p => p.client_id === c.client_id);
-            const pkgText = myPkgs.map(p => `${p.service_type} 剩 ${p.remaining_sessions} 堂`).join('、') || '無方案';
-            return `<div class="client-item"><div><strong>${escapeHtml(c.name)}</strong><div class="muted">${escapeHtml(pkgText)}</div><div class="muted">焦點：${escapeHtml(c.latest_focus || '無')}</div></div><button type="button" class="btn-sm" onclick="jumpToLogWithClient('${escapeJs(c.client_id)}')">＋ 記這堂</button></div>`;
-          }).join('');
-    }
-
-    function onClientOrTypeChange() {
-      updatePackageOptions();
-      toggleTypeFields();
-      renderClientInsights();
-    }
-    function toggleTypeFields() {
-      const type = document.getElementById('serviceType').value;
-      document.getElementById('fields-strength').classList.toggle('hidden', type !== 'strength');
-      document.getElementById('fields-massage').classList.toggle('hidden', type !== 'massage');
-      document.getElementById('fields-functional').classList.toggle('hidden', type !== 'functional');
-    }
-    function handleAddCardByType() {
-      const type = document.getElementById('serviceType').value;
-      if (type === 'strength') addStrengthBlock();
-      else if (type === 'massage') addMassageBlock();
-      else addFunctionalBlock();
-    }
-    function populateExerciseDatalists() {
-      const allEx = systemData.exercises || [];
-      const strengthNames = [...new Set(allEx.filter(ex => !ex.category || ex.category === 'strength').map(ex => (ex.name || '').trim()).filter(Boolean))];
-      const massageNames = [...new Set(allEx.filter(ex => ex.category === 'massage').map(ex => (ex.name || ex.target_area || '').trim()).filter(Boolean))];
-      const functionalNames = [...new Set(allEx.filter(ex => ex.category === 'functional').map(ex => (ex.name || '').trim()).filter(Boolean))];
-      document.getElementById('strengthExerciseList').innerHTML = strengthNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
-      document.getElementById('massageExerciseList').innerHTML = massageNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
-      document.getElementById('functionalExerciseList').innerHTML = functionalNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
-    }
-    function renderAllBlocks() {
-      renderStrengthBlocks();
-      renderMassageBlocks();
-      renderFunctionalBlocks();
-    }
-
-    function addStrengthBlock() { strengthBlocks.push(createStrengthBlock()); renderStrengthBlocks(); }
-    function removeStrengthBlock(idx) { strengthBlocks = strengthBlocks.length <= 1 ? [createStrengthBlock()] : strengthBlocks.filter((_, i) => i !== idx); renderStrengthBlocks(); }
-    function onStrengthNameInput(idx, val) {
-      const b = strengthBlocks[idx];
-      b.name = val;
-      const matched = (systemData.exercises || []).find(ex => (!ex.category || ex.category === 'strength') && (ex.name || '').trim().toLowerCase() === val.trim().toLowerCase());
-      if (matched) {
-        if (matched.target_area && !b.target_area) b.target_area = matched.target_area;
-        if (matched.cue_or_note && !b.note) b.note = matched.cue_or_note;
-      }
-      renderStrengthSuggestions(idx);
-    }
-    function renderStrengthSuggestions(idx) {
-      const box = document.getElementById(`str_sug_${idx}`);
-      if (!box) return;
-      const q = (strengthBlocks[idx].name || '').trim().toLowerCase();
-      if (!q) { box.innerHTML = ''; return; }
-      const list = (systemData.exercises || []).filter(ex => (!ex.category || ex.category === 'strength') && `${ex.name || ''} ${ex.target_area || ''}`.toLowerCase().includes(q)).slice(0, 5);
-      box.innerHTML = list.map(ex => `<button type="button" class="chip" onclick="pickStrengthPreset(${idx}, '${escapeJs(ex.name)}', '${escapeJs(ex.target_area || '')}', '${escapeJs(ex.cue_or_note || '')}')">帶入：${escapeHtml(ex.name)}</button>`).join('');
-    }
-    function pickStrengthPreset(idx, name, area, note) {
-      const b = strengthBlocks[idx];
-      b.name = name;
-      if (area) { b.target_area = area; b.showArea = true; }
-      if (note) { b.note = note; b.showNote = true; }
-      renderStrengthBlocks();
-    }
-    async function saveStrengthToLibrary(idx) {
-      const b = strengthBlocks[idx];
-      const name = (b.name || '').trim();
-      if (!name) { showToast('請先輸入動作名稱再存入動作庫', 'err'); return; }
-      await saveExerciseToBackend({ exercise_id: 'E' + Date.now().toString().slice(-6), name, category: 'strength', target_area: (b.target_area || '').trim(), cue_or_note: (b.note || '').trim() });
-    }
-    function addSetToStrength(exIdx) {
-      const b = strengthBlocks[exIdx];
-      const prev = b.sets[b.sets.length - 1];
-      b.sets.push({ warmup: false, weight: prev ? prev.weight : '', reps: prev ? prev.reps : '', rpe: prev ? prev.rpe : '' });
-      renderStrengthBlocks();
-    }
-    function duplicateSetStrength(exIdx, setIdx) {
-      const sets = strengthBlocks[exIdx].sets;
-      const t = sets[setIdx];
-      sets.splice(setIdx + 1, 0, { warmup: t.warmup, weight: t.weight, reps: t.reps, rpe: t.rpe });
-      renderStrengthBlocks();
-    }
-    function deleteSetStrength(exIdx, setIdx) {
-      const sets = strengthBlocks[exIdx].sets;
-      if (sets.length <= 1) sets[0] = { warmup: false, weight: '', reps: '', rpe: '' };
-      else sets.splice(setIdx, 1);
-      renderStrengthBlocks();
-    }
-    function renderStrengthBlocks() {
-      const container = document.getElementById('strengthCardsContainer');
-      container.innerHTML = strengthBlocks.map((b, i) => {
-        const setsHtml = b.sets.map((s, sIdx) => `
-          <div class="set-card">
-            <div class="set-head">
-              <span class="set-title">第 ${sIdx + 1} 組</span>
-              <div class="set-actions">
-                <label class="check-inline" style="padding-bottom:0;"><input type="checkbox" ${s.warmup ? 'checked' : ''} onchange="strengthBlocks[${i}].sets[${sIdx}].warmup = this.checked" />暖身</label>
-                <button type="button" class="btn-sm" onclick="duplicateSetStrength(${i}, ${sIdx})">複製</button>
-                <button type="button" class="btn-sm danger" onclick="deleteSetStrength(${i}, ${sIdx})">刪除</button>
-              </div>
-            </div>
-            <div class="grid-3">
-              <div><label>重量 ${escapeHtml(b.unit)}</label><input type="number" step="0.5" class="num-input" value="${escapeHtml(s.weight)}" placeholder="0" oninput="strengthBlocks[${i}].sets[${sIdx}].weight = this.value" /></div>
-              <div><label>次數</label><input type="number" class="num-input" value="${escapeHtml(s.reps)}" placeholder="0" oninput="strengthBlocks[${i}].sets[${sIdx}].reps = this.value" /></div>
-              <div><label>RPE</label><input type="number" step="0.5" min="1" max="10" class="num-input" value="${escapeHtml(s.rpe)}" placeholder="-" oninput="strengthBlocks[${i}].sets[${sIdx}].rpe = this.value" /></div>
-            </div>
-          </div>
-        `).join('');
-        return `
-          <div class="ex-card">
-            <div class="ex-top">
-              <input type="text" list="strengthExerciseList" value="${escapeHtml(b.name)}" placeholder="搜尋或輸入動作（例：胸推）" oninput="onStrengthNameInput(${i}, this.value)" />
-              <button type="button" class="btn-sm" onclick="strengthBlocks[${i}].collapsed = !strengthBlocks[${i}].collapsed; renderStrengthBlocks();">${b.collapsed ? '展開' : '收合'}</button>
-              <button type="button" class="btn-sm danger" onclick="removeStrengthBlock(${i})">刪除</button>
-            </div>
-            <div id="str_sug_${i}" class="chip-row"></div>
-            <div class="${b.collapsed ? 'hidden' : ''}">
-              <div class="ex-meta">
-                <div><label>方式</label><select onchange="strengthBlocks[${i}].equipment = this.value">${['槓鈴','啞鈴','機械','繩索','徒手'].map(eq => `<option value="${eq}" ${b.equipment===eq?'selected':''}>${eq}</option>`).join('')}</select></div>
-                <div><label>單位</label><select onchange="strengthBlocks[${i}].unit = this.value; renderStrengthBlocks();"><option value="kg" ${b.unit==='kg'?'selected':''}>kg</option><option value="lb" ${b.unit==='lb'?'selected':''}>lb</option></select></div>
-                <label class="check-inline"><input type="checkbox" ${b.unilateral?'checked':''} onchange="strengthBlocks[${i}].unilateral = this.checked" />單側</label>
-              </div>
-              <button type="button" class="disclosure-btn" onclick="strengthBlocks[${i}].showArea = !strengthBlocks[${i}].showArea; renderStrengthBlocks();">${b.showArea?'▾':'▸'} 部位${b.target_area?'：'+escapeHtml(b.target_area):''}</button>
-              <div class="${b.showArea?'':'hidden'} field"><input type="text" value="${escapeHtml(b.target_area)}" placeholder="例：胸、背、腿" oninput="strengthBlocks[${i}].target_area = this.value" /></div>
-              <div style="margin:6px 0 8px 0;"><button type="button" class="btn-sm" onclick="saveStrengthToLibrary(${i})">＋ 存入動作庫</button><button type="button" class="btn-sm" onclick="addSetToStrength(${i})">＋ 新增一組</button></div>
-              ${setsHtml}
-              <button type="button" class="disclosure-btn" style="margin-top:8px;" onclick="strengthBlocks[${i}].showNote = !strengthBlocks[${i}].showNote; renderStrengthBlocks();">${b.showNote?'▾':'▸'} 備註${b.note?'：'+escapeHtml(b.note):''}</button>
-              <div class="${b.showNote?'':'hidden'} field"><input type="text" value="${escapeHtml(b.note)}" placeholder="動作提示、節奏或代償觀察" oninput="strengthBlocks[${i}].note = this.value" /></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function addMassageBlock() { massageBlocks.push(createMassageBlock()); renderMassageBlocks(); }
-    function removeMassageBlock(idx) { massageBlocks = massageBlocks.length <= 1 ? [createMassageBlock()] : massageBlocks.filter((_, i) => i !== idx); renderMassageBlocks(); }
-    function onMassageComplaintInput(idx, val) {
-      const b = massageBlocks[idx];
-      b.complaint = val;
-      const box = document.getElementById(`msg_sug_${idx}`);
-      if (!box) return;
-      const q = val.trim().toLowerCase();
-      if (!q) { box.innerHTML = ''; return; }
-      const list = (systemData.exercises || []).filter(ex => (!ex.category || ex.category === 'massage') && `${ex.name || ''} ${ex.target_area || ''}${ex.cue_or_note || ''}`.toLowerCase().includes(q)).slice(0, 5);
-      box.innerHTML = list.map(ex => {
-        const labelText = ex.name || ex.target_area;
-        return `<button type="button" class="chip" onclick="pickMassagePreset(${idx}, '${escapeJs(labelText)}', '${escapeJs(ex.target_area || labelText)}', '${escapeJs(ex.cue_or_note || '')}')">帶入：${escapeHtml(labelText)}</button>`;
-      }).join('');
-    }
-    function pickMassagePreset(idx, complaint, tissues, note) {
-      const b = massageBlocks[idx];
-      b.complaint = complaint;
-      if (tissues && !b.treated_tissues) b.treated_tissues = tissues;
-      if (note) { b.note = note; b.showNote = true; }
-      renderMassageBlocks();
-    }
-    async function saveMassageToLibrary(idx) {
-      const b = massageBlocks[idx];
-      const name = (b.complaint || b.treated_tissues || '').trim();
-      if (!name) { showToast('請先輸入主訴部位或處理肌群再存入動作庫', 'err'); return; }
-      await saveExerciseToBackend({ exercise_id: 'E' + Date.now().toString().slice(-6), name, category: 'massage', target_area: (b.treated_tissues || b.complaint || '').trim(), cue_or_note: (b.note || b.rom_change || '').trim() });
-    }
-    function renderMassageBlocks() {
-      const container = document.getElementById('massageCardsContainer');
-      container.innerHTML = massageBlocks.map((b, i) => `
-        <div class="ex-card">
-          <div class="ex-top">
-            <input type="text" list="massageExerciseList" value="${escapeHtml(b.complaint)}" placeholder="主訴緊繃／痠痛部位（例：右側上斜方肌）" oninput="onMassageComplaintInput(${i}, this.value)" />
-            <button type="button" class="btn-sm" onclick="massageBlocks[${i}].collapsed = !massageBlocks[${i}].collapsed; renderMassageBlocks();">${b.collapsed?'展開':'收合'}</button>
-            <button type="button" class="btn-sm danger" onclick="removeMassageBlock(${i})">刪除</button>
-          </div>
-          <div id="msg_sug_${i}" class="chip-row"></div>
-          <div class="${b.collapsed?'hidden':''}">
-            <div class="field"><label>實際處理肌群與筋膜路徑</label><input type="text" value="${escapeHtml(b.treated_tissues)}" placeholder="例：上斜方肌、胸小肌、肩胛提肌" oninput="massageBlocks[${i}].treated_tissues = this.value" /></div>
-            <div class="grid-2">
-              <div class="field"><label>放鬆前痛感（1–10）</label><input type="number" min="1" max="10" class="num-input" value="${escapeHtml(b.pain_before)}" placeholder="-" oninput="massageBlocks[${i}].pain_before = this.value" /></div>
-              <div class="field"><label>放鬆後痛感（1–10）</label><input type="number" min="1" max="10" class="num-input" value="${escapeHtml(b.pain_after)}" placeholder="-" oninput="massageBlocks[${i}].pain_after = this.value" /></div>
-            </div>
-            <div class="field"><label>活動度或張力變化觀察</label><input type="text" value="${escapeHtml(b.rom_change)}" placeholder="例：肩外展角度提升，緊繃感下降" oninput="massageBlocks[${i}].rom_change = this.value" /></div>
-            <div style="margin-bottom:6px;"><button type="button" class="btn-sm" onclick="saveMassageToLibrary(${i})">＋ 存入按摩庫</button></div>
-            <button type="button" class="disclosure-btn" onclick="massageBlocks[${i}].showNote = !massageBlocks[${i}].showNote; renderMassageBlocks();">${b.showNote?'▾':'▸'} 備註${b.note?'：'+escapeHtml(b.note):''}</button>
-            <div class="${b.showNote?'':'hidden'} field"><input type="text" value="${escapeHtml(b.note)}" placeholder="手法深度、注意避開痛點或下次觀察" oninput="massageBlocks[${i}].note = this.value" /></div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function addFunctionalBlock() { functionalBlocks.push(createFunctionalBlock()); renderFunctionalBlocks(); }
-    function removeFunctionalBlock(idx) { functionalBlocks = functionalBlocks.length <= 1 ? [createFunctionalBlock()] : functionalBlocks.filter((_, i) => i !== idx); renderFunctionalBlocks(); }
-    function onFunctionalNameInput(idx, val) {
-      const b = functionalBlocks[idx];
-      b.name = val;
-      const matched = (systemData.exercises || []).find(ex => ex.category === 'functional' && (ex.name || '').trim().toLowerCase() === val.trim().toLowerCase());
-      if (matched) {
-        if (matched.target_area && !b.movement_focus) b.movement_focus = matched.target_area;
-        if (matched.cue_or_note && !b.note) b.note = matched.cue_or_note;
-      }
-      renderFunctionalSuggestions(idx);
-    }
-    function renderFunctionalSuggestions(idx) {
-      const box = document.getElementById(`fn_sug_${idx}`);
-      if (!box) return;
-      const q = (functionalBlocks[idx].name || '').trim().toLowerCase();
-      if (!q) { box.innerHTML = ''; return; }
-      const list = (systemData.exercises || []).filter(ex => ex.category === 'functional' && `${ex.name || ''} ${ex.target_area || ''}${ex.cue_or_note || ''}`.toLowerCase().includes(q)).slice(0, 5);
-      box.innerHTML = list.map(ex => `<button type="button" class="chip" onclick="pickFunctionalPreset(${idx}, '${escapeJs(ex.name)}', '${escapeJs(ex.target_area || '')}', '${escapeJs(ex.cue_or_note || '')}')">帶入：${escapeHtml(ex.name)}</button>`).join('');
-    }
-    function pickFunctionalPreset(idx, name, focus, note) {
-      const b = functionalBlocks[idx];
-      b.name = name;
-      if (focus) b.movement_focus = focus;
-      if (note) { b.note = note; b.showNote = true; }
-      renderFunctionalBlocks();
-    }
-    async function saveFunctionalToLibrary(idx) {
-      const b = functionalBlocks[idx];
-      const name = (b.name || b.corrective_drills || '').trim();
-      if (!name) { showToast('請先輸入功能性動作名稱再存入動作庫', 'err'); return; }
-      await saveExerciseToBackend({ exercise_id: 'E' + Date.now().toString().slice(-6), name, category: 'functional', target_area: (b.movement_focus || '').trim(), cue_or_note: (b.note || b.compensation_notes || '').trim() });
-    }
-    function renderFunctionalBlocks() {
-      const container = document.getElementById('functionalCardsContainer');
-      container.innerHTML = functionalBlocks.map((b, i) => `
-        <div class="ex-card">
-          <div class="ex-top">
-            <input type="text" list="functionalExerciseList" value="${escapeHtml(b.name)}" placeholder="搜尋或輸入功能性動作（例：死蟲式、單腳平衡）" oninput="onFunctionalNameInput(${i}, this.value)" />
-            <button type="button" class="btn-sm" onclick="functionalBlocks[${i}].collapsed = !functionalBlocks[${i}].collapsed; renderFunctionalBlocks();">${b.collapsed?'展開':'收合'}</button>
-            <button type="button" class="btn-sm danger" onclick="removeFunctionalBlock(${i})">刪除</button>
-          </div>
-          <div id="fn_sug_${i}" class="chip-row"></div>
-          <div class="${b.collapsed?'hidden':''}">
-            <div class="grid-2">
-              <div class="field"><label>動作主題／能力</label><input type="text" value="${escapeHtml(b.movement_focus)}" placeholder="例：單腳骨盆穩定" oninput="functionalBlocks[${i}].movement_focus = this.value" /></div>
-              <div class="field"><label>組數／次數或秒數</label><input type="text" value="${escapeHtml(b.sets_reps)}" placeholder="例：3x8 或 30秒x3" oninput="functionalBlocks[${i}].sets_reps = this.value" /></div>
-            </div>
-            <div class="field"><label>現場代償觀察</label><input type="text" value="${escapeHtml(b.compensation_notes)}" placeholder="例：單腳站立時骨盆微側傾、肋骨外翻" oninput="functionalBlocks[${i}].compensation_notes = this.value" /></div>
-            <div class="field"><label>矯正性訓練／誘發細節</label><textarea placeholder="例：先吐氣收緊腹橫肌再延伸對側手腳" oninput="functionalBlocks[${i}].corrective_drills = this.value">${escapeHtml(b.corrective_drills)}</textarea></div>
-            <div style="margin-bottom:6px;"><button type="button" class="btn-sm" onclick="saveFunctionalToLibrary(${i})">＋ 存入功能性動作庫</button></div>
-            <button type="button" class="disclosure-btn" onclick="functionalBlocks[${i}].showNote = !functionalBlocks[${i}].showNote; renderFunctionalBlocks();">${b.showNote?'▾':'▸'} 備註${b.note?'：'+escapeHtml(b.note):''}</button>
-            <div class="${b.showNote?'':'hidden'} field"><input type="text" value="${escapeHtml(b.note)}" placeholder="動作提示或下次進階方向" oninput="functionalBlocks[${i}].note = this.value" /></div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function addLibraryItemFromTab() {
-      const category = document.getElementById('libCategory').value;
-      const name = document.getElementById('libName').value.trim();
-      const target_area = document.getElementById('libArea').value.trim();
-      const cue_or_note = document.getElementById('libNote').value.trim();
-      if (!name) { showToast('請先輸入動作或項目名稱', 'err'); return; }
-      await saveExerciseToBackend({ exercise_id: 'E' + Date.now().toString().slice(-6), name, category, target_area, cue_or_note });
-      document.getElementById('libName').value = '';
-      document.getElementById('libArea').value = '';
-      document.getElementById('libNote').value = '';
-    }
-    async function saveExerciseToBackend(newItem) {
-      systemData.exercises = systemData.exercises || [];
-      systemData.exercises.push(newItem);
-      populateExerciseDatalists();
-      renderExercisesTab();
-      updateSidebarCounts();
-      try {
-        await fetch(WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'addExercise', exercise: newItem }) });
-      } catch (_) {}
-      showToast(`已將「${newItem.name}」加入動作資料庫！`, 'ok');
-    }
-    function renderExercisesTab() {
-      const box = document.getElementById('exercisesList');
-      const list = systemData.exercises || [];
-      box.innerHTML = list.length === 0
-        ? '<div class="muted">尚無動作庫資料</div>'
-        : list.map(ex => `<div class="client-item"><div><strong>${escapeHtml(ex.name || '')}</strong><span class="badge">${escapeHtml(ex.category || 'strength')}</span><div class="muted">部位：${escapeHtml(ex.target_area || '無')}｜提示：${escapeHtml(ex.cue_or_note || '無')}</div></div></div>`).join('');
-    }
-    function renderAssessmentsTab() {
-      const box = document.getElementById('assessmentsList');
-      const items = [...(systemData.logs || [])].reverse().filter(l => {
-        const p = safeParseJson(l.details_json || l.details);
-        return l.service_type === 'massage' || l.service_type === 'functional' || p.compensation_notes || p.pain_before || p.pain_after;
-      });
-      box.innerHTML = items.length === 0
-        ? '<div class="muted">尚無評估或代償／痛感紀錄</div>'
-        : items.slice(0, 20).map(l => {
-            const p = safeParseJson(l.details_json || l.details);
-            const painText = (p.pain_before || p.pain_after) ? `痛感 ${p.pain_before || '-'} →${p.pain_after || '-'}` : '';
-            const compText = p.compensation_notes ? `代償：${p.compensation_notes}` : '';
-            const romText = p.rom_change ? `變化：${p.rom_change}` : '';
-            return `<div class="client-item"><div><strong>${escapeHtml(l.client_id)}</strong><span class="badge">${escapeHtml(l.service_type)}</span><div class="muted">日期：${escapeHtml(String(l.date).slice(0, 10))}${painText ? '｜' + escapeHtml(painText) :
+            return `<div class
