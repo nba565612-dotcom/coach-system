@@ -197,7 +197,6 @@
       cursor: pointer;
       display: inline-block;
     }
-    .btn-sm.danger { color: #b91c1c; }
     .btn-primary {
       width: 100%;
       background: var(--primary);
@@ -229,43 +228,7 @@
     .kpi-val { font-size: 1.4rem; font-weight: 700; }
     .bar-wrap { background: #e5e7eb; border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; }
     .bar-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
-    .alert-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      font-weight: 600;
-      margin-left: 6px;
-    }
-    .insight-box {
-      background: var(--insight-bg);
-      border: 1px solid var(--insight-border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .insight-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: #92400e; }
-    .calc-box {
-      background: var(--subcard);
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .mode-btn {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: #374151;
-    }
-    .mode-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .calc-box { background: var(--subcard); border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
     input, select, textarea {
@@ -277,96 +240,9 @@
       background: #fff;
       color: var(--text);
     }
-    textarea { min-height: 68px; resize: vertical; }
+    textarea { min-height: 76px; resize: vertical; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .ex-card {
-      border: 1px solid #d1d5db;
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      background: #fff;
-    }
-    .ex-top {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .ex-meta {
-      display: grid;
-      grid-template-columns: 1.4fr 0.9fr auto;
-      gap: 8px;
-      align-items: end;
-      margin-bottom: 8px;
-    }
-    .check-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding-bottom: 9px;
-      white-space: nowrap;
-    }
-    .check-inline input[type="checkbox"] { width: 18px; height: 18px; margin: 0; }
-    .disclosure-btn {
-      background: none;
-      border: none;
-      padding: 6px 0;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #374151;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .set-card {
-      background: var(--subcard);
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-    .set-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-    .set-title { font-weight: 700; font-size: 0.92rem; }
-    .set-actions { display: flex; align-items: center; gap: 8px; }
-    .num-input { text-align: center; font-weight: 600; padding: 10px 8px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip {
-      font-size: 0.8rem;
-      padding: 5px 9px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      cursor: pointer;
-    }
-    .stat-chip {
-      display: inline-block;
-      font-size: 0.8rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #fff;
-      border: 1px solid #fcd34d;
-      color: #78350f;
-      margin: 2px 4px 2px 0;
-    }
-    .week-card {
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      background: #f8fafc;
-    }
-    .week-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .action-stack { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
     .hidden { display: none; }
     .toast { padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 0.92rem; font-weight: 500; }
     .toast.ok { background: var(--success-bg); color: var(--success-text); }
@@ -407,13 +283,11 @@
       <button type="button" class="nav-item" data-view="clients" onclick="selectView('clients', true)"><span class="nav-left"><span class="nav-ico">👥</span><span>學員管理</span></span><span id="countClients" class="nav-count">0</span></button>
       <button type="button" class="nav-item" data-view="history" onclick="selectView('history', true)"><span class="nav-left"><span class="nav-ico">📋</span><span>課程紀錄</span></span><span id="countLogs" class="nav-count">0</span></button>
       <button type="button" class="nav-item" data-view="exercises" onclick="selectView('exercises', true)"><span class="nav-left"><span class="nav-ico">🏋️</span><span>動作資料庫</span></span><span id="countExercises" class="nav-count">0</span></button>
-      <button type="button" class="nav-item" data-view="assessments" onclick="selectView('assessments', true)"><span class="nav-left"><span class="nav-ico">〰</span><span>評估管理</span></span><span id="countAssessments" class="nav-count">0</span></button>
       <button type="button" class="nav-item" data-view="plans" onclick="selectView('plans', true)"><span class="nav-left"><span class="nav-ico">🗓</span><span>訓練計畫</span></span><span id="countPlans" class="nav-count">0</span></button>
-      <button type="button" class="nav-item" data-view="analytics" onclick="selectView('analytics', true)"><span class="nav-left"><span class="nav-ico">📊</span><span>數據分析</span></span><span class="nav-count"></span></button>
     </nav>
     <div class="drawer-footer">
       <div id="syncStatusText" class="footer-note">雲端同步：Google Sheets + Apps Script</div>
-      <button type="button" class="reset-btn" onclick="resetLocalAndReload()"><span>↺</span><span>重設測試資料</span></button>
+      <button type="button" class="reset-btn" onclick="loadSystemData()"><span>↺</span><span>重新同步雲端</span></button>
     </div>
   </aside>
 
@@ -431,18 +305,17 @@
   <div class="container">
     <div id="toastBox"></div>
 
-    <!-- 1. Dashboard -->
     <section id="view-dashboard">
       <div class="card">
         <h2>快速選擇學員</h2>
         <div class="field" style="margin-bottom:10px;">
-          <label for="dashClientSelect">選擇學員查看堂數、焦點與操作</label>
+          <label for="dashClientSelect">選擇學員查看堂數與焦點</label>
           <select id="dashClientSelect" onchange="renderSelectedClientCard()">
             <option value="">尚未載入學員</option>
           </select>
         </div>
         <div id="dashSelectedClientBox" class="calc-box" style="margin-bottom:0;">
-          <div class="muted">尚未取得學員資料，可按右上角「重新整理」或先到「學員管理」新增學員。</div>
+          <div class="muted">尚未取得學員資料，請按右上角「重新整理」。</div>
         </div>
       </div>
 
@@ -452,37 +325,25 @@
           <div class="kpi-box"><div class="kpi-label">在籍學員</div><div class="kpi-val" id="kpiClients">0</div></div>
           <div class="kpi-box"><div class="kpi-label">剩餘總堂數</div><div class="kpi-val" id="kpiRemaining">0</div></div>
           <div class="kpi-box"><div class="kpi-label">已完成課程</div><div class="kpi-val" id="kpiCompleted">0</div></div>
-          <div class="kpi-box"><div class="kpi-label">低堂數提醒（≤2堂）</div><div class="kpi-val" id="kpiLowPkg">0</div></div>
+          <div class="kpi-box"><div class="kpi-label">已存計畫數</div><div class="kpi-val" id="kpiPlans">0</div></div>
         </div>
         <div style="font-size:0.88rem;font-weight:700;margin-bottom:4px;">已完成課型分佈</div>
         <div class="bar-wrap"><div id="typeBarFill" class="bar-fill" style="width:0%;"></div></div>
         <div id="typeBreakdownText" class="muted">重訓 0 堂｜運動按摩 0 堂｜功能性訓練 0 堂</div>
       </div>
-      <div class="card">
-        <h2>續約與堂數提醒</h2>
-        <div id="lowPkgList"><div class="muted">尚無低堂數提醒</div></div>
-      </div>
-      <div class="card">
-        <h2>全部學員快速帶入與焦點</h2>
-        <div id="dashQuickClients"><div class="muted">尚無學員資料</div></div>
-      </div>
     </section>
 
-    <!-- 2. 新增課程紀錄 -->
     <section id="view-log" class="card hidden">
-      <div class="sheet-head">
-        <h2>編輯課程</h2>
-        <button type="button" class="btn btn-accent" onclick="handleAddCardByType()">＋ 新增卡片</button>
-      </div>
+      <div class="sheet-head"><h2>新增課程紀錄</h2></div>
       <form id="sessionForm" onsubmit="handleSubmit(event)">
         <div class="grid-2">
-          <div class="field"><label>選擇學員</label><select id="clientSelect" onchange="onClientOrTypeChange()" required></select></div>
-          <div class="field"><label>扣款方案</label><select id="packageSelect" required></select></div>
+          <div class="field"><label>選擇學員</label><select id="clientSelect" onchange="renderPackageOptions()" required></select></div>
+          <div class="field"><label>扣款方案</label><select id="packageSelect"></select></div>
         </div>
         <div class="grid-3">
           <div class="field">
             <label>課程類型</label>
-            <select id="serviceType" onchange="onClientOrTypeChange()" required>
+            <select id="serviceType">
               <option value="strength">重訓</option>
               <option value="massage">運動按摩</option>
               <option value="functional">功能性訓練</option>
@@ -498,674 +359,426 @@
             </select>
           </div>
         </div>
-
-        <div id="fields-strength">
-          <datalist id="strengthExerciseList"></datalist>
-          <div id="strengthCardsContainer"></div>
-          <button type="button" class="btn btn-secondary" style="width:100%;margin-bottom:14px;" onclick="addStrengthBlock()">＋ 新增重訓動作卡片</button>
-        </div>
-
-        <div id="fields-massage" class="hidden">
-          <div id="massageClientInsight" class="insight-box">
-            <div class="insight-title">這位學員常見問題回顧</div>
-            <div id="massageInsightContent" class="muted">尚無歷史按摩紀錄</div>
-          </div>
-          <datalist id="massageExerciseList"></datalist>
-          <div id="massageCardsContainer"></div>
-          <button type="button" class="btn btn-secondary" style="width:100%;margin-bottom:14px;" onclick="addMassageBlock()">＋ 新增按摩部位卡片</button>
-        </div>
-
-        <div id="fields-functional" class="hidden">
-          <div id="functionalClientInsight" class="insight-box">
-            <div class="insight-title">這位學員常見代償／動作焦點</div>
-            <div id="functionalInsightContent" class="muted">尚無歷史功能性訓練紀錄</div>
-          </div>
-          <datalist id="functionalExerciseList"></datalist>
-          <div id="functionalCardsContainer"></div>
-          <button type="button" class="btn btn-secondary" style="width:100%;margin-bottom:14px;" onclick="addFunctionalBlock()">＋ 新增功能性訓練卡片</button>
-        </div>
-
-        <div class="field"><label>課後居家功課（未來學員端可見）</label><input type="text" id="homework" placeholder="例：每天睡前伸展胸肌 2 回合" /></div>
-        <div class="field"><label>下次上課提醒（給自己）</label><input type="text" id="nextReminder" placeholder="例：下次暖身先處理右側肩關節" /></div>
+        <div class="field"><label>課後居家功課</label><input type="text" id="homework" /></div>
+        <div class="field"><label>下次上課提醒</label><input type="text" id="nextReminder" /></div>
         <button type="submit" id="submitBtn" class="btn btn-primary">儲存課程紀錄</button>
       </form>
     </section>
 
-    <!-- 3. 學員管理 -->
     <section id="view-clients" class="card hidden">
       <h2>新增學員</h2>
       <div class="grid-2">
-        <div class="field">
-          <label>學員姓名（必填）</label>
-          <input type="text" id="newClientName" placeholder="例：王小明" />
-        </div>
-        <div class="field">
-          <label>學員編號（可留白自動產生）</label>
-          <input type="text" id="newClientId" placeholder="例：C008" />
-        </div>
+        <div class="field"><label>學員姓名（必填）</label><input type="text" id="newClientName" /></div>
+        <div class="field"><label>學員編號（可留白）</label><input type="text" id="newClientId" /></div>
       </div>
       <div class="grid-3">
         <div class="field">
-          <label>學員狀態</label>
+          <label>狀態</label>
           <select id="newClientStatus">
-            <option value="active">在籍（active）</option>
-            <option value="paused">暫停（paused）</option>
+            <option value="active">active</option>
+            <option value="paused">paused</option>
           </select>
         </div>
         <div class="field">
-          <label>初始方案課型（選填）</label>
+          <label>初始方案課型</label>
           <select id="newClientPkgType">
-            <option value="strength">重訓（strength）</option>
-            <option value="massage">運動按摩（massage）</option>
-            <option value="functional">功能性訓練（functional）</option>
+            <option value="strength">strength</option>
+            <option value="massage">massage</option>
+            <option value="functional">functional</option>
           </select>
         </div>
-        <div class="field">
-          <label>初始總堂數（0 表示暫不建方案）</label>
-          <input type="number" id="newClientPkgSessions" min="0" value="0" />
-        </div>
+        <div class="field"><label>初始總堂數</label><input type="number" id="newClientPkgSessions" min="0" value="0" /></div>
       </div>
-      <div class="field">
-        <label>訓練目標／重點提醒（選填）</label>
-        <input type="text" id="newClientFocus" placeholder="例：增肌減脂、注意右膝內扣" />
-      </div>
+      <div class="field"><label>訓練目標／重點提醒</label><input type="text" id="newClientFocus" /></div>
       <button type="button" id="addClientBtn" class="btn btn-primary" style="margin-bottom:18px;" onclick="addClientFromTab()">＋ 新增學員</button>
-
-      <h2>學員管理與方案剩餘堂數</h2>
+      <h2>學員清單</h2>
       <div id="clientsList"><div class="muted">尚無學員資料</div></div>
     </section>
 
-    <!-- 4. 課程紀錄 -->
     <section id="view-history" class="card hidden">
       <h2>課程紀錄</h2>
-      <div class="field"><input type="text" id="historyFilterInput" oninput="renderHistoryTab()" placeholder="搜尋學員編號、課型或功課／提醒..." /></div>
       <div id="historyList"><div class="muted">尚無課程紀錄</div></div>
     </section>
 
-    <!-- 5. 動作資料庫 -->
     <section id="view-exercises" class="card hidden">
-      <h2>動作資料庫（Exercises）</h2>
-      <div class="grid-2">
-        <div class="field">
-          <label>類別</label>
-          <select id="libCategory">
-            <option value="strength">重訓（strength）</option>
-            <option value="massage">運動按摩（massage）</option>
-            <option value="functional">功能性訓練（functional）</option>
-          </select>
-        </div>
-        <div class="field"><label>部位／焦點</label><input type="text" id="libArea" placeholder="例：胸、肩、骨盆穩定" /></div>
-      </div>
-      <div class="field"><label>動作或項目名稱</label><input type="text" id="libName" placeholder="例：槓鈴臥推、單腳 RDL" /></div>
-      <div class="field"><label>提示／備註</label><input type="text" id="libNote" placeholder="例：肩胛後收下沉、重心放前腳跟" /></div>
-      <button type="button" class="btn btn-primary" style="margin-bottom:14px;" onclick="addLibraryItemFromTab()">＋ 加入動作資料庫</button>
+      <h2>動作資料庫</h2>
       <div id="exercisesList"><div class="muted">尚無動作庫資料</div></div>
     </section>
 
-    <!-- 6. 評估管理 -->
-    <section id="view-assessments" class="card hidden">
-      <h2>評估管理與代償／痛感追蹤</h2>
-      <div id="assessmentsList"><div class="muted">尚無評估或代償／痛感紀錄</div></div>
-    </section>
-
-    <!-- 7. 訓練計畫 -->
+    <!-- 訓練計畫：只讀與存後端 Plans 分頁 -->
     <section id="view-plans" class="card hidden">
       <div class="sheet-head">
-        <h2>訓練計畫</h2>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="btn-sm" onclick="setAllWeeksCollapsed(true)">全部收合</button>
-          <button type="button" class="btn-sm" onclick="setAllWeeksCollapsed(false)">全部展開</button>
+        <h2>訓練計畫（後端 Plans 分頁）</h2>
+        <button type="button" class="btn-sm" onclick="startNewPlan()">＋ 新建計畫</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>對象學員</label>
+          <select id="planClientSelect" onchange="onPlanClientChange(this.value)"></select>
+        </div>
+        <div class="field">
+          <label>模板代碼（module_id）</label>
+          <input type="text" id="planModuleInput" placeholder="例：16w-hypertrophy" />
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="field"><label>對象學員</label><select id="planClientSelect" onchange="onPlanClientChange(this.value)"></select></div>
         <div class="field">
-          <label>訓練法（讀取 CycleTemplates）</label>
-          <select id="planModuleSelect" onchange="applyPlanModule(this.value)">
-            <option value="16w-hypertrophy">16 週增肌週期</option>
-            <option value="pyramid-set">金字塔訓練法</option>
-            <option value="custom-weeks">自訂週數</option>
-          </select>
+          <label>計畫編號（plan_id，留白自動產生）</label>
+          <input type="text" id="planIdInput" placeholder="留白由後端產生" />
+        </div>
+        <div class="field">
+          <label>週數（weeks）</label>
+          <input type="number" id="planWeeksInput" min="1" max="52" value="12" />
         </div>
       </div>
 
-      <div class="field"><label>週數（可改）</label><input type="number" id="planWeeksInput" min="1" max="52" onchange="rebuildWeekCardsFromInput()" /></div>
-
-      <div class="calc-box">
-        <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">1RM 週期負荷計算機（依 CycleTemplates 與最小增量）</div>
-        <div class="mode-switch">
-          <button type="button" id="modeEstBtn" class="mode-btn active" onclick="set1RMMode('est')">估算 1RM</button>
-          <button type="button" id="modeKnownBtn" class="mode-btn" onclick="set1RMMode('known')">已知 1RM</button>
-        </div>
-
-        <div class="grid-2">
-          <div class="field" style="margin-bottom:8px;">
-            <label>主項動作名稱</label>
-            <input type="text" id="calcLiftName" value="深蹲 / 臥推" oninput="updateEstimated1RMPreview()" />
-          </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>槓片最小增量 (kg，兩側各1.25填2.5)</label>
-            <input type="number" id="calcIncrementKg" value="2.5" step="0.5" min="0.5" oninput="updateEstimated1RMPreview()" />
-          </div>
-        </div>
-
-        <div id="estModeFields" class="grid-2">
-          <div class="field" style="margin-bottom:8px;">
-            <label>輸入重量 (kg)</label>
-            <input type="number" id="calcSampleWeight" value="60" step="0.5" min="0" oninput="updateEstimated1RMPreview()" />
-          </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>完成次數 (reps)</label>
-            <input type="number" id="calcSampleReps" value="12" min="1" max="20" oninput="updateEstimated1RMPreview()" />
-          </div>
-        </div>
-
-        <div id="knownModeFields" class="field hidden" style="margin-bottom:8px;">
-          <label>已知 1RM (kg)</label>
-          <input type="number" id="calcDirect1RM" value="90" step="0.5" min="0" oninput="updateEstimated1RMPreview()" />
-        </div>
-
-        <div id="calc1RMPreview" class="muted" style="margin-bottom:8px;font-weight:600;color:#0f766e;">估算 1RM：84 kg</div>
-        <button type="button" class="btn btn-accent" style="width:100%;" onclick="runBuiltInCalculatorToWeeks()">推算並帶入週期</button>
+      <div class="field">
+        <label>計畫總備註（note）</label>
+        <textarea id="planNoteInput" placeholder="輸入後端 Plans 要儲存的備註"></textarea>
       </div>
 
-      <div class="field"><label>計畫總備註（可改）</label><textarea id="planNoteInput" oninput="activePlan.note = this.value"></textarea></div>
+      <div class="field">
+        <label>週期內容 JSON（weeks_json，可選）</label>
+        <textarea id="planWeeksJsonInput" placeholder='例：[{"week":1,"focus":"適應期"}]'></textarea>
+      </div>
 
-      <button type="button" class="btn btn-primary" style="margin-bottom:14px;" onclick="savePlanToDatabase()">儲存這份計畫到資料庫</button>
+      <button type="button" id="savePlanBtn" class="btn btn-primary" style="margin-bottom:16px;" onclick="savePlanToDatabase()">儲存到後端 Plans 分頁</button>
 
-      <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">整個週期訓練清單（可收合／可修改）</div>
-      <div id="cycleWeeksContainer"></div>
-    </section>
-
-    <!-- 8. 數據分析與成果趨勢 -->
-    <section id="view-analytics" class="card hidden">
-      <h2>數據分析與學員成果趨勢</h2>
-      <div class="field"><label>選擇學員查看趨勢／成果發表</label><select id="trendClientSelect" onchange="renderClientTrendChart()"></select></div>
-      <div class="field"><label>篩選重訓動作（選「全部」看總容量）</label><select id="trendExerciseSelect" onchange="renderStrengthProgressChart()"></select></div>
-      <div id="strengthProgressBox" class="card" style="background:#f8fafc;margin-bottom:12px;"></div>
-      <div id="trendChartBox" class="card" style="background:#f8fafc;margin-bottom:12px;"></div>
-      <div id="analyticsContent"><div class="muted">尚無統計資料</div></div>
+      <h3 style="margin:0 0 8px 0;font-size:0.98rem;">已存計畫列表（來自後端 Plans）</h3>
+      <div id="plansList"><div class="muted">尚無已存計畫</div></div>
     </section>
   </div>
 
   <script>
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxQsXxwsv7NKiP0abP6eNWBTngo4bz9gnuI1eg8Wvokxb9OVdkgjgCnxyQATmAAhep8qQ/exec';
-    const LOCAL_PLANS_KEY = 'coach_system_saved_plans_v1';
-
     const VIEW_TITLES = {
       dashboard: 'Dashboard',
       log: '新增課程紀錄',
       clients: '學員管理',
       history: '課程紀錄',
       exercises: '動作資料庫',
-      assessments: '評估管理',
-      plans: '訓練計畫',
-      analytics: '數據分析'
+      plans: '訓練計畫'
     };
 
-    const FALLBACK_MODULES = {
-      '16w-hypertrophy': {
-        name: '16 週增肌週期',
-        weeks: 16,
-        note: '依 1RM 百分比與最小增量自動推算各週實作重量',
-        rows: [
-          { week: 1, phase: '基礎適應期', pct: 0.60, sets: 3, reps: '15 下', rpe: 'RPE 6–7' },
-          { week: 2, phase: '基礎適應期', pct: 0.63, sets: 3, reps: '15 下', rpe: 'RPE 7' },
-          { week: 3, phase: '基礎適應期', pct: 0.67, sets: 3, reps: '12 下', rpe: 'RPE 7' },
-          { week: 4, phase: '基礎適應期', pct: 0.70, sets: 3, reps: '12 下', rpe: 'RPE 7' },
-          { week: 5, phase: '肌肥大期', pct: 0.75, sets: 3, reps: '10 下', rpe: 'RPE 7' },
-          { week: 6, phase: '肌肥大期', pct: 0.77, sets: 3, reps: '10 下', rpe: 'RPE 7' },
-          { week: 7, phase: '肌肥大期', pct: 0.80, sets: 3, reps: '8 下', rpe: 'RPE 7' },
-          { week: 8, phase: '減量週', pct: 0.65, sets: 2, reps: '8 下', rpe: 'RPE 5' },
-          { week: 9, phase: '基礎肌力期', pct: 0.82, sets: 3, reps: '6 下', rpe: 'RPE 7–8' },
-          { week: 10, phase: '基礎肌力期', pct: 0.84, sets: 3, reps: '6 下', rpe: 'RPE 7–8' },
-          { week: 11, phase: '基礎肌力期', pct: 0.85, sets: 3, reps: '5 下', rpe: 'RPE 7–8' },
-          { week: 12, phase: '減量週', pct: 0.70, sets: 2, reps: '5 下', rpe: 'RPE 5' },
-          { week: 13, phase: '最大肌力期', pct: 0.88, sets: 3, reps: '4 下', rpe: 'RPE 8' },
-          { week: 14, phase: '最大肌力期', pct: 0.90, sets: 3, reps: '3 下', rpe: 'RPE 8–9' },
-          { week: 15, phase: '峰值調整期', pct: 0.93, sets: 3, reps: '2 下', rpe: 'RPE 9' },
-          { week: 16, phase: '測驗週', pct: 1.00, sets: 1, reps: '1 下', rpe: 'RPE 10' }
-        ]
-      },
-      'pyramid-set': {
-        name: '金字塔訓練法',
-        weeks: 4,
-        note: '依 1RM 百分比遞增重量、遞減次數',
-        rows: [
-          { week: 1, phase: '暖身與建立張力', pct: 0.65, sets: 1, reps: '12 下', rpe: 'RPE 6' },
-          { week: 1, phase: '中強度累積', pct: 0.72, sets: 1, reps: '10 下', rpe: 'RPE 7' },
-          { week: 1, phase: '高強度刺激', pct: 0.78, sets: 1, reps: '8 下', rpe: 'RPE 8' },
-          { week: 1, phase: '峰值負荷組', pct: 0.83, sets: 1, reps: '6 下', rpe: 'RPE 8.5' },
-          { week: 2, phase: '暖身與建立張力', pct: 0.67, sets: 1, reps: '12 下', rpe: 'RPE 6' },
-          { week: 2, phase: '中強度累積', pct: 0.74, sets: 1, reps: '10 下', rpe: 'RPE 7' },
-          { week: 2, phase: '高強度刺激', pct: 0.80, sets: 1, reps: '8 下', rpe: 'RPE 8' },
-          { week: 2, phase: '峰值負荷組', pct: 0.85, sets: 1, reps: '6 下', rpe: 'RPE 8.5' },
-          { week: 3, phase: '暖身與建立張力', pct: 0.70, sets: 1, reps: '12 下', rpe: 'RPE 6.5' },
-          { week: 3, phase: '中強度累積', pct: 0.76, sets: 1, reps: '10 下', rpe: 'RPE 7.5' },
-          { week: 3, phase: '高強度刺激', pct: 0.82, sets: 1, reps: '8 下', rpe: 'RPE 8.5' },
-          { week: 3, phase: '峰值負荷組', pct: 0.87, sets: 1, reps: '5 下', rpe: 'RPE 9' },
-          { week: 4, phase: '減量與技術調整', pct: 0.60, sets: 3, reps: '10 下', rpe: 'RPE 5–6' }
-        ]
-      },
-      'custom-weeks': {
-        name: '自訂週數',
-        weeks: 8,
-        note: '可自訂週數並套用 1RM 百分比推算',
-        rows: [
-          { week: 1, phase: '自訂第 1 週', pct: 0.65, sets: 3, reps: '10 下', rpe: 'RPE 7' },
-          { week: 2, phase: '自訂第 2 週', pct: 0.70, sets: 3, reps: '10 下', rpe: 'RPE 7' },
-          { week: 3, phase: '自訂第 3 週', pct: 0.75, sets: 3, reps: '8 下', rpe: 'RPE 7.5' },
-          { week: 4, phase: '自訂第 4 週', pct: 0.80, sets: 3, reps: '8 下', rpe: 'RPE 8' }
-        ]
-      }
-    };
-
-    let calcMode1RM = 'est';
-    let activePlan = { planId: '', clientId: '', moduleId: '16w-hypertrophy', weeks: 16, note: '', weekItems: [] };
-    let systemData = { clients: [], packages: [], logs: [], exercises: [], assessments: [], plans: [], cycleTemplates: [] };
-    let strengthBlocks = [];
-    let massageBlocks = [];
-    let functionalBlocks = [];
-
-    function createStrengthBlock() {
-      return { name: '', equipment: '槓鈴', unit: 'kg', unilateral: false, target_area: '', note: '', collapsed: false, showArea: false, showNote: false, sets: [{ warmup: false, weight: '', reps: '', rpe: '' }] };
-    }
-    function createMassageBlock() {
-      return { complaint: '', treated_tissues: '', pain_before: '', pain_after: '', rom_change: '', note: '', collapsed: false, showNote: false };
-    }
-    function createFunctionalBlock() {
-      return { name: '', movement_focus: '', compensation_notes: '', corrective_drills: '', sets_reps: '', note: '', collapsed: false, showNote: false };
-    }
+    let systemData = { clients: [], packages: [], logs: [], exercises: [], plans: [], cycleTemplates: [] };
 
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('sessionDate').value = new Date().toISOString().slice(0, 10);
-      strengthBlocks = [createStrengthBlock()];
-      massageBlocks = [createMassageBlock()];
-      functionalBlocks = [createFunctionalBlock()];
-      rebuildModuleSelectFromDB();
-      applyPlanModule('16w-hypertrophy');
-      runBuiltInCalculatorToWeeks(false);
-      renderAllBlocks();
-      toggleTypeFields();
-      renderDashboard();
       loadSystemData();
     });
 
-    function normalizeSystemPayload(rawData) {
-      const d = rawData || {};
-      const pickArr = (...keys) => {
-        for (const k of keys) {
-          if (Array.isArray(d[k])) return d[k];
-        }
-        return [];
-      };
-      return {
-        clients: pickArr('clients', 'Clients'),
-        packages: pickArr('packages', 'Packages'),
-        logs: pickArr('logs', 'Session_Logs', 'session_logs'),
-        exercises: pickArr('exercises', 'Exercises'),
-        assessments: pickArr('assessments', 'Assessments'),
-        plans: pickArr('plans', 'Plans'),
-        cycleTemplates: pickArr('cycleTemplates', 'CycleTemplates', 'cycle_templates')
-      };
+    function showToast(msg, type = 'ok') {
+      const box = document.getElementById('toastBox');
+      box.innerHTML = `<div class="toast ${type}">${escapeHtml(msg)}</div>`;
     }
 
-    async function addClientFromTab() {
-      const btn = document.getElementById('addClientBtn');
-      const name = document.getElementById('newClientName').value.trim();
-      if (!name) {
-        showToast('請先輸入學員姓名', 'err');
-        return;
-      }
-      const customId = document.getElementById('newClientId').value.trim();
-      const clientId = customId || ('C' + Date.now().toString().slice(-6));
-      const status = document.getElementById('newClientStatus').value || 'active';
-      const latestFocus = document.getElementById('newClientFocus').value.trim();
-      const pkgType = document.getElementById('newClientPkgType').value || 'strength';
-      const pkgSessions = Math.max(0, Number(document.getElementById('newClientPkgSessions').value) || 0);
+    function escapeHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
 
+    function openDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('sideDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('sideDrawer').classList.remove('open');
+    }
+
+    function selectView(view, shouldCloseDrawer = false) {
+      Object.keys(VIEW_TITLES).forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+        const nav = document.querySelector(`.nav-item[data-view="${v}"]`);
+        if (nav) nav.classList.toggle('active', v === view);
+      });
+      document.getElementById('pageTitle').textContent = VIEW_TITLES[view] || view;
+      if (shouldCloseDrawer) closeDrawer();
+      if (view === 'plans') renderPlansTab();
+    }
+
+    async function loadSystemData() {
+      const btn = document.getElementById('refreshBtn');
+      const status = document.getElementById('syncStatusText');
       btn.disabled = true;
-      btn.textContent = '新增中...';
-
-      const newClient = { client_id: clientId, name, status, latest_focus: latestFocus };
-      const newPkg = pkgSessions > 0 ? {
-        package_id: 'PKG' + Date.now().toString().slice(-6),
-        client_id: clientId,
-        service_type: pkgType,
-        total_sessions: pkgSessions,
-        used_sessions: 0,
-        remaining_sessions: pkgSessions,
-        status: 'active'
-      } : null;
-
-      systemData.clients = systemData.clients || [];
-      systemData.clients.push(newClient);
-      if (newPkg) {
-        systemData.packages = systemData.packages || [];
-        systemData.packages.push(newPkg);
-      }
-
-      updateSidebarCounts();
-      renderDashboard(clientId);
-      renderClientSelect();
-      renderClientsTab();
-
+      btn.textContent = '同步中...';
+      status.textContent = '雲端同步：讀取中...';
       try {
-        await fetch(WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'addClient',
-            client: newClient,
-            initial_package_type: pkgType,
-            initial_package_sessions: pkgSessions,
-            package_id: newPkg ? newPkg.package_id : ''
-          })
-        });
-      } catch (_) {}
-
-      document.getElementById('newClientName').value = '';
-      document.getElementById('newClientId').value = '';
-      document.getElementById('newClientFocus').value = '';
-      document.getElementById('newClientPkgSessions').value = '0';
-      btn.disabled = false;
-      btn.textContent = '＋ 新增學員';
-      showToast(`已新增學員「${name}」（${clientId}）！`, 'ok');
-    }
-
-    function getModuleMap() {
-      const map = {};
-      Object.entries(FALLBACK_MODULES).forEach(([id, mod]) => {
-        map[id] = { id, name: mod.name, weeks: mod.weeks, note: mod.note, rows: mod.rows.map(r => ({ ...r })) };
-      });
-      const dbRows = Array.isArray(systemData.cycleTemplates) ? systemData.cycleTemplates : [];
-      const grouped = {};
-      dbRows.forEach(r => {
-        const tid = String(r.template_id || '').trim();
-        if (!tid) return;
-        if (!grouped[tid]) {
-          grouped[tid] = {
-            id: tid,
-            name: String(r.template_name || tid).trim(),
-            weeks: Number(r.total_weeks) || 16,
-            note: `資料庫範本：${String(r.template_name \vert{}\vert{} tid).trim()}`, rows: [] }; } const tWeeks = Number(r.total_weeks); if (tWeeks > 0) grouped[tid].weeks = tWeeks; grouped[tid].rows.push({ week: Number(r.week) \vert{}\vert{} 1, phase: String(r.phase \vert{}\vert{} `第 ${r.week || 1} 週`).trim(),
-          pct: Number(r.pct) || 0,
-          sets: Number(r.sets) || 3,
-          reps: String(r.reps || '10 下').trim(),
-          rpe: String(r.rpe || '').trim()
-        });
-      });
-      Object.entries(grouped).forEach(([tid, mod]) => {
-        mod.rows.sort((a, b) => a.week - b.week);
-        const maxWeekInRows = Math.max(...mod.rows.map(x => x.week), 1);
-        if (!mod.weeks || mod.weeks < maxWeekInRows) mod.weeks = maxWeekInRows;
-        map[tid] = mod;
-      });
-      return map;
-    }
-
-    function rebuildModuleSelectFromDB() {
-      const sel = document.getElementById('planModuleSelect');
-      if (!sel) return;
-      const prev = sel.value;
-      const map = getModuleMap();
-      sel.innerHTML = Object.values(map)
-        .map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`) .join(''); if (prev && map[prev]) sel.value = prev; else if (map['16w-hypertrophy']) sel.value = '16w-hypertrophy'; }  function set1RMMode(mode) { calcMode1RM = mode; document.getElementById('modeEstBtn').classList.toggle('active', mode === 'est'); document.getElementById('modeKnownBtn').classList.toggle('active', mode === 'known'); document.getElementById('estModeFields').classList.toggle('hidden', mode !== 'est'); document.getElementById('knownModeFields').classList.toggle('hidden', mode !== 'known'); updateEstimated1RMPreview(); }  function roundToIncrement(weight, step) { const inc = Number(step) > 0 ? Number(step) : 2.5; return Math.round((Number(weight) \vert{}\vert{} 0) / inc) * inc; }  function getEffective1RM() { if (calcMode1RM === 'known') { return Number(document.getElementById('calcDirect1RM')?.value) \vert{}\vert{} 0; } const w = Number(document.getElementById('calcSampleWeight')?.value) \vert{}\vert{} 0; const r = Number(document.getElementById('calcSampleReps')?.value) \vert{}\vert{} 1; if (w <= 0) return 0; return Math.round(w * (1 + r / 30) * 10) / 10; }  function updateEstimated1RMPreview() { const liftName = (document.getElementById('calcLiftName')?.value \vert{}\vert{} '主項動作').trim(); const step = Number(document.getElementById('calcIncrementKg')?.value) \vert{}\vert{} 2.5; const rm1 = getEffective1RM(); const box = document.getElementById('calc1RMPreview'); if (box) { box.textContent = rm1 > 0 ? `${liftName} 採用 1RM：${rm1} kg（最小增量 ${step} kg，自動四捨五入上槓）`
-          : '請輸入重量與次數或已知 1RM';
+        const res = await fetch(`${WEB_APP_URL}?t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || '後端回傳 ok:false');
+        systemData = {
+          clients: json.data?.clients || [],
+          packages: json.data?.packages || [],
+          logs: json.data?.logs || [],
+          exercises: json.data?.exercises || [],
+          plans: json.data?.plans || [],
+          cycleTemplates: json.data?.cycleTemplates || []
+        };
+        renderAll();
+        status.textContent = `雲端同步：已更新（${new Date().toLocaleTimeString()}）`;
+        showToast('已同步 Google Sheets 資料', 'ok');
+      } catch (err) {
+        status.textContent = `雲端同步失敗：${err.message}`;
+        showToast(`讀取資料失敗：${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '重新整理';
       }
     }
 
-    function getLocalPlans() {
-      try { return JSON.parse(localStorage.getItem(LOCAL_PLANS_KEY) || '[]'); } catch (_) { return []; }
-    }
-    function setLocalPlans(list) {
-      try { localStorage.setItem(LOCAL_PLANS_KEY, JSON.stringify(list)); } catch (_) {}
-    }
-    function mergePlansList() {
-      const remotePlans = Array.isArray(systemData.plans) ? systemData.plans : [];
-      const localPlans = getLocalPlans();
-      const map = new Map();
-      [...remotePlans, ...localPlans].forEach(p => {
-        if (!p || !p.client_id) return;
-        const key = p.plan_id || `PLAN_${p.client_id}`; map.set(key, p); }); return [...map.values()]; }  function loadPlanForClient(clientId, fallbackModule = '16w-hypertrophy') { const allPlans = mergePlansList().filter(p => p.client_id === clientId); const latest = allPlans[allPlans.length - 1]; activePlan.clientId = clientId; if (latest) { const parsedWeeks = Array.isArray(latest.weekItems) ? latest.weekItems : safeParseJson(latest.weeks_json); activePlan.planId = latest.plan_id \vert{}\vert{} ''; activePlan.moduleId = latest.module_id \vert{}\vert{} fallbackModule; activePlan.weeks = Number(latest.weeks) \vert{}\vert{} (Array.isArray(parsedWeeks) && parsedWeeks.length) \vert{}\vert{} 16; activePlan.note = latest.note \vert{}\vert{} ''; activePlan.weekItems = Array.isArray(parsedWeeks) && parsedWeeks.length > 0 ? parsedWeeks.map((w, idx) => ({ week: Number(w.week) \vert{}\vert{} idx + 1, phase: w.phase \vert{}\vert{} `第 ${idx + 1} 週`,
-              focus: w.focus || '',
-              collapsed: typeof w.collapsed === 'boolean' ? w.collapsed : idx > 1
-            }))
-          : buildWeekItems(activePlan.moduleId, activePlan.weeks);
-        document.getElementById('planModuleSelect').value = activePlan.moduleId;
-        document.getElementById('planWeeksInput').value = activePlan.weeks;
-        document.getElementById('planNoteInput').value = activePlan.note;
-        renderCycleWeeks();
-      } else {
-        activePlan.planId = '';
-        document.getElementById('planModuleSelect').value = fallbackModule;
-        applyPlanModule(fallbackModule);
-        runBuiltInCalculatorToWeeks(false);
-      }
+    async function postToBackend(payload) {
+      const res = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || '寫入失敗');
+      return json;
     }
 
-    async function savePlanToDatabase() {
-      const clientId = document.getElementById('planClientSelect')?.value || activePlan.clientId;
-      if (!clientId) {
-        showToast('請先選擇對象學員', 'err');
+    function renderAll() {
+      document.getElementById('countClients').textContent = systemData.clients.length;
+      document.getElementById('countLogs').textContent = systemData.logs.length;
+      document.getElementById('countExercises').textContent = systemData.exercises.length;
+      document.getElementById('countPlans').textContent = systemData.plans.length;
+
+      const remaining = systemData.packages.reduce((sum, p) => sum + (Number(p.remaining_sessions) || 0), 0);
+      const completedLogs = systemData.logs.filter(l => l.status === 'completed');
+      document.getElementById('kpiClients').textContent = systemData.clients.length;
+      document.getElementById('kpiRemaining').textContent = remaining;
+      document.getElementById('kpiCompleted').textContent = completedLogs.length;
+      document.getElementById('kpiPlans').textContent = systemData.plans.length;
+
+      const sCount = completedLogs.filter(l => l.service_type === 'strength').length;
+      const mCount = completedLogs.filter(l => l.service_type === 'massage').length;
+      const fCount = completedLogs.filter(l => l.service_type === 'functional').length;
+      document.getElementById('typeBreakdownText').textContent = `重訓 ${sCount} 堂｜運動按摩 ${mCount} 堂｜功能性訓練 ${fCount} 堂`;
+      const total = completedLogs.length || 1;
+      document.getElementById('typeBarFill').style.width = `${Math.min(100, (sCount / total) * 100)}%`;
+
+      const clientOptions = systemData.clients.length
+        ? systemData.clients.map(c => `<option value="${escapeHtml(c.client_id)}">${escapeHtml(c.name || c.client_id)} (${escapeHtml(c.client_id)})</option>`).join('')
+        : '<option value="">尚無學員</option>';
+
+      document.getElementById('dashClientSelect').innerHTML = clientOptions;
+      document.getElementById('clientSelect').innerHTML = clientOptions;
+      document.getElementById('planClientSelect').innerHTML = clientOptions;
+
+      renderSelectedClientCard();
+      renderPackageOptions();
+      renderClientsTab();
+      renderHistoryTab();
+      renderExercisesTab();
+      renderPlansTab();
+    }
+
+    function renderSelectedClientCard() {
+      const cid = document.getElementById('dashClientSelect').value;
+      const box = document.getElementById('dashSelectedClientBox');
+      const client = systemData.clients.find(c => String(c.client_id) === String(cid));
+      if (!client) {
+        box.innerHTML = '<div class="muted">尚未取得學員資料，請按右上角「重新整理」。</div>';
         return;
       }
-      const planObj = {
-        plan_id: activePlan.planId || ('P' + Date.now().toString().slice(-6)),
-        client_id: clientId,
-        module_id: document.getElementById('planModuleSelect').value,
-        weeks: Number(document.getElementById('planWeeksInput').value) || activePlan.weeks || 16,
-        note: document.getElementById('planNoteInput').value.trim(),
-        weeks_json: JSON.stringify(activePlan.weekItems || []),
-        updated_at: new Date().toISOString()
-      };
-      activePlan.planId = planObj.plan_id;
-      const localList = getLocalPlans().filter(p => p.plan_id !== planObj.plan_id && p.client_id !== clientId);
-      localList.push(planObj);
-      setLocalPlans(localList);
-
-      systemData.plans = (systemData.plans || []).filter(p => p.plan_id !== planObj.plan_id && p.client_id !== clientId);
-      systemData.plans.push(planObj);
-      updateSidebarCounts();
-
-      try {
-        await fetch(WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'savePlan', plan: planObj })
-        });
-      } catch (_) {}
-      showToast(`已儲存學員 ${clientId} 的 ${planObj.weeks} 週訓練計畫！`, 'ok');
+      const pkgs = systemData.packages.filter(p => String(p.client_id) === String(cid));
+      const pkgText = pkgs.length
+        ? pkgs.map(p => `${p.package_id}：剩餘 ${p.remaining_sessions ?? 0} 堂`).join(' / ')
+        : '尚無方案';
+      box.innerHTML = `<strong>${escapeHtml(client.name || client.client_id)}</strong><span class="badge">${escapeHtml(client.status || 'active')}</span><div class="muted">${escapeHtml(pkgText)}</div><div class="muted">焦點：${escapeHtml(client.latest_focus || '無')}</div>`;
     }
 
-    function buildWeekItems(moduleId, weeksCount) {
-      const map = getModuleMap();
-      const tpl = map[moduleId] || map['16w-hypertrophy'];
-      const n = Math.max(1, Math.min(52, Number(weeksCount) || tpl.weeks));
-      const items = [];
-      for (let w = 1; w <= n; w++) {
-        const matchedRows = tpl.rows.filter(r => r.week === w);
-        const fallbackRow = tpl.rows[(w - 1) % tpl.rows.length] || { phase: `第 ${w} 週`, pct: 0.7, sets: 3, reps: '10 下', rpe: '' }; const useRows = matchedRows.length > 0 ? matchedRows : [fallbackRow]; const summaryParts = useRows.map(r => { const pctStr = r.pct > 0 ? `${Math.round(r.pct * 100)}% 1RM` : '自訂負荷';
-          const rpeStr = r.rpe ? `｜${r.rpe}` : ''; return `${pctStr} × ${r.sets} 組 × ${r.reps}${rpeStr}`; }); items.push({ week: w, phase: useRows[0].phase \vert{}\vert{} `第 ${w} 週`, focus: summaryParts.join(' ／ '), collapsed: w > 2 });
+    function renderPackageOptions() {
+      const cid = document.getElementById('clientSelect').value;
+      const pkgs = systemData.packages.filter(p => String(p.client_id) === String(cid));
+      document.getElementById('packageSelect').innerHTML = pkgs.length
+        ? pkgs.map(p => `<option value="${escapeHtml(p.package_id)}">${escapeHtml(p.package_id)}（剩餘 ${escapeHtml(p.remaining_sessions ?? 0)}）</option>`).join('')
+        : '<option value="">無可用方案</option>';
+    }
+
+    function renderClientsTab() {
+      const el = document.getElementById('clientsList');
+      if (!systemData.clients.length) {
+        el.innerHTML = '<div class="muted">尚無學員資料</div>';
+        return;
       }
-      return items;
-    }
-
-    function applyPlanModule(moduleId) {
-      const map = getModuleMap();
-      const tpl = map[moduleId] || map['16w-hypertrophy'];
-      const curWeeks = moduleId === 'custom-weeks'
-        ? (Number(document.getElementById('planWeeksInput')?.value) || tpl.weeks)
-        : tpl.weeks;
-      activePlan.moduleId = moduleId;
-      activePlan.weeks = curWeeks;
-      activePlan.note = tpl.note;
-      activePlan.weekItems = buildWeekItems(moduleId, curWeeks);
-      document.getElementById('planWeeksInput').value = curWeeks;
-      document.getElementById('planNoteInput').value = activePlan.note;
-      updateEstimated1RMPreview();
-      renderCycleWeeks();
-    }
-
-    function rebuildWeekCardsFromInput() {
-      const n = Math.max(1, Math.min(52, Number(document.getElementById('planWeeksInput').value) || 1));
-      activePlan.weeks = n;
-      activePlan.weekItems = buildWeekItems(activePlan.moduleId, n);
-      renderCycleWeeks();
-    }
-
-    function runBuiltInCalculatorToWeeks(notify = true) {
-      updateEstimated1RMPreview();
-      const moduleId = document.getElementById('planModuleSelect')?.value || activePlan.moduleId || '16w-hypertrophy';
-      const map = getModuleMap();
-      const tpl = map[moduleId] || map['16w-hypertrophy'];
-      const n = Math.max(1, Math.min(52, Number(document.getElementById('planWeeksInput')?.value) || activePlan.weeks || tpl.weeks));
-      const rm1 = getEffective1RM();
-      const step = Number(document.getElementById('calcIncrementKg')?.value) || 2.5;
-      const liftName = (document.getElementById('calcLiftName')?.value || '主項動作').trim();
-
-      activePlan.moduleId = moduleId;
-      activePlan.weeks = n;
-      activePlan.weekItems = [];
-
-      for (let w = 1; w <= n; w++) {
-        const matchedRows = tpl.rows.filter(r => r.week === w);
-        const fallbackRow = tpl.rows[(w - 1) % tpl.rows.length] || { phase: `第 ${w} 週`, pct: 0.7, sets: 3, reps: '10 下', rpe: '' }; const useRows = matchedRows.length > 0 ? matchedRows : [fallbackRow];  const detailText = useRows.map(r => { const pctLabel = r.pct > 0 ? `${Math.round(r.pct * 100)}% 1RM` : '自訂負荷';
-          const weightText = (rm1 > 0 && r.pct > 0)
-            ? `${roundToIncrement(rm1 * r.pct, step)} kg（${pctLabel}）`
-            : pctLabel;
-          const rpeText = r.rpe ? `｜${r.rpe}` : ''; return `${weightText} × ${r.sets} 組 × ${r.reps}${rpeText}`; }).join(' ／ ');  activePlan.weekItems.push({ week: w, phase: `第 ${w} 週｜${useRows[0].phase}`, focus: `${liftName}：${detailText}`, collapsed: w > 2 }); }  renderCycleWeeks(); if (notify) showToast(`已套用「${tpl.name}」並以 ${step} kg 增量推算 ${n} 週課表`, 'ok');
-    }
-
-    function setAllWeeksCollapsed(collapsed) {
-      activePlan.weekItems.forEach(item => { item.collapsed = collapsed; });
-      renderCycleWeeks();
-    }
-
-    function renderCycleWeeks() {
-      const box = document.getElementById('cycleWeeksContainer');
-      if (!box) return;
-      box.innerHTML = activePlan.weekItems.map((item, idx) => `
-        <div class="week-card">
-          <div class="week-head">
-            <div>
-              <strong>第 ${item.week} 週</strong>
-              <span class="muted" style="margin-left:6px;">${escapeHtml(item.phase)}</span>
-            </div>
-            <button type="button" class="btn-sm" onclick="activePlan.weekItems[${idx}].collapsed = !activePlan.weekItems[${idx}].collapsed; renderCycleWeeks();">
-              ${item.collapsed ? '展開' : '收合'}
-            </button>
-          </div>
-          <div class="${item.collapsed ? 'hidden' : ''}" style="margin-top:8px;">
-            <div class="field" style="margin-bottom:8px;">
-              <label>階段名稱（可改）</label>
-              <input type="text" value="${escapeHtml(item.phase)}" oninput="activePlan.weekItems[${idx}].phase = this.value" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>本週訓練內容／負荷方向（可改）</label>
-              <textarea style="min-height:56px;" oninput="activePlan.weekItems[${idx}].focus = this.value">${escapeHtml(item.focus)}</textarea>
-            </div>
+      el.innerHTML = systemData.clients.map(c => `
+        <div class="client-item">
+          <div>
+            <strong>${escapeHtml(c.name || c.client_id)}</strong>
+            <span class="badge">${escapeHtml(c.client_id)}</span>
+            <div class="muted">狀態：${escapeHtml(c.status || 'active')}｜焦點：${escapeHtml(c.latest_focus || '無')}</div>
           </div>
         </div>
       `).join('');
     }
 
-    function openPlanForClient(clientId, defaultModule = '16w-hypertrophy') {
-      const sel = document.getElementById('planClientSelect');
-      if (sel) sel.value = clientId;
-      loadPlanForClient(clientId, defaultModule);
-      selectView('plans', false);
-    }
-
-    function onPlanClientChange(clientId) {
-      loadPlanForClient(clientId, document.getElementById('planModuleSelect').value || '16w-hypertrophy');
-    }
-
-    function openDrawer() {
-      document.getElementById('sideDrawer').classList.add('open');
-      document.getElementById('drawerBackdrop').classList.add('open');
-    }
-    function closeDrawer() {
-      document.getElementById('sideDrawer').classList.remove('open');
-      document.getElementById('drawerBackdrop').classList.remove('open');
-    }
-    function selectView(viewName, shouldCloseDrawer = false) {
-      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
-      Object.keys(VIEW_TITLES).forEach(name => {
-        const el = document.getElementById(`view-${name}`);
-        if (el) el.classList.toggle('hidden', name !== viewName);
-      });
-      document.getElementById('pageTitle').textContent = VIEW_TITLES[viewName] || '教練管理空間';
-      if (shouldCloseDrawer) closeDrawer();
-    }
-    function jumpToLogWithClient(clientId) {
-      document.getElementById('clientSelect').value = clientId;
-      onClientOrTypeChange();
-      selectView('log', false);
-    }
-    function showToast(msg, type = 'ok') {
-      const box = document.getElementById('toastBox');
-      box.innerHTML = `<div class="toast ${type}">${msg}</div>`; setTimeout(() => { box.innerHTML = ''; }, 4500); } function updateSidebarCounts() { const clients = systemData.clients \vert{}\vert{} []; const logs = systemData.logs \vert{}\vert{} []; const exercises = systemData.exercises \vert{}\vert{} []; const assessments = systemData.assessments \vert{}\vert{} []; const plans = mergePlansList(); document.getElementById('countClients').textContent = clients.length; document.getElementById('countLogs').textContent = logs.length; document.getElementById('countExercises').textContent = exercises.length; document.getElementById('countAssessments').textContent = assessments.length \vert{}\vert{} logs.filter(l => l.service_type !== 'strength').length; document.getElementById('countPlans').textContent = plans.length \vert{}\vert{} clients.length; } async function resetLocalAndReload() { closeDrawer(); strengthBlocks = [createStrengthBlock()]; massageBlocks = [createMassageBlock()]; functionalBlocks = [createFunctionalBlock()]; renderAllBlocks(); document.getElementById('homework').value = ''; document.getElementById('nextReminder').value = ''; await loadSystemData(); showToast('已重設草稿並重新同步雲端資料', 'ok'); }  function renderSelectedClientCard() { const sel = document.getElementById('dashClientSelect'); const box = document.getElementById('dashSelectedClientBox'); if (!sel \vert{}\vert{} !box) return; const clients = systemData.clients \vert{}\vert{} []; const pkgs = systemData.packages \vert{}\vert{} []; const logs = systemData.logs \vert{}\vert{} []; const cid = sel.value; const client = clients.find(c => String(c.client_id) === String(cid)); if (!client) { box.innerHTML = '<div class="muted">目前沒有可選擇的學員，請先到「學員管理」新增學員或按「重新整理」。</div>'; return; } const myPkgs = pkgs.filter(p => String(p.client_id) === String(client.client_id)); const pkgText = myPkgs.length > 0 ? myPkgs.map(p => `${p.service_type}：剩 ${p.remaining_sessions}/${p.total_sessions} 堂`).join('、')
-        : '尚無扣款方案';
-      const myLogs = logs.filter(l => String(l.client_id) === String(client.client_id));
-      const lastLog = [...myLogs].reverse()[0];
-      const lastDate = lastLog ? String(lastLog.date).slice(0, 10) : '尚無紀錄';
-
-      box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+    function renderHistoryTab() {
+      const el = document.getElementById('historyList');
+      if (!systemData.logs.length) {
+        el.innerHTML = '<div class="muted">尚無課程紀錄</div>';
+        return;
+      }
+      el.innerHTML = systemData.logs.slice().reverse().map(l => `
+        <div class="client-item">
           <div>
-            <div style="font-size:1.05rem;font-weight:700;">${escapeHtml(client.name)} <span class="badge">${escapeHtml(client.client_id)}</span></div>
-            <div class="muted">方案：${escapeHtml(pkgText)}</div>
-            <div class="muted">重點提醒：${escapeHtml(client.latest_focus || '無')}</div>
-            <div class="muted">最近上課：${escapeHtml(lastDate)}（累計 ${myLogs.length} 筆）</div>
-          </div>
-          <div class="action-stack">
-            <button type="button" class="btn-sm" onclick="jumpToLogWithClient('${escapeJs(client.client_id)}')">＋ 記這堂</button>
-            <button type="button" class="btn-sm" onclick="openPlanForClient('${escapeJs(client.client_id)}', '16w-hypertrophy')">＋ 訓練計畫</button>
+            <strong>${escapeHtml(l.client_id || '')}</strong> · ${escapeHtml(l.service_type || '')} (${escapeHtml(l.status || '')})
+            <div class="muted">日期：${escapeHtml(String(l.date || '').slice(0, 10))}｜提醒：${escapeHtml(l.next_reminder || '無')}</div>
           </div>
         </div>
-      `;
+      `).join('');
     }
 
-    function renderDashboard(preferredClientId = '') {
-      const clients = systemData.clients || [];
-      const pkgs = systemData.packages || [];
-      const logs = systemData.logs || [];
-      const activeClients = clients.filter(c => !c.status || c.status === 'active');
-      const totalRemaining = pkgs.reduce((sum, p) => sum + (Number(p.remaining_sessions) || 0), 0);
-      const completedLogs = logs.filter(l => l.status === 'completed');
-      const lowPkgs = pkgs.filter(p => Number(p.remaining_sessions) <= 2);
-
-      const dashSel = document.getElementById('dashClientSelect');
-      if (dashSel) {
-        const prev = preferredClientId || dashSel.value;
-        dashSel.innerHTML = clients.length === 0
-          ? '<option value="">尚無學員資料</option>'
-          : clients.map(c => `<option value="${escapeHtml(c.client_id)}">${escapeHtml(c.name)}（${escapeHtml(c.client_id)}）</option>`).join('');
-        if (prev && clients.some(c => String(c.client_id) === String(prev))) {
-          dashSel.value = prev;
-        } else if (clients[0]) {
-          dashSel.value = clients[0].client_id;
-        }
+    function renderExercisesTab() {
+      const el = document.getElementById('exercisesList');
+      if (!systemData.exercises.length) {
+        el.innerHTML = '<div class="muted">尚無動作庫資料</div>';
+        return;
       }
-      renderSelectedClientCard();
+      el.innerHTML = systemData.exercises.map(ex => `
+        <div class="client-item">
+          <div><strong>${escapeHtml(ex.name || ex.exercise_id)}</strong><span class="badge">${escapeHtml(ex.category || '')}</span><div class="muted">${escapeHtml(ex.target_area || '')}</div></div>
+        </div>
+      `).join('');
+    }
 
-      document.getElementById('kpiClients').textContent = activeClients.length;
-      document.getElementById('kpiRemaining').textContent = totalRemaining;
-      document.getElementById('kpiCompleted').textContent = completedLogs.length;
-      document.getElementById('kpiLowPkg').textContent = lowPkgs.length;
+    function startNewPlan() {
+      document.getElementById('planIdInput').value = '';
+      document.getElementById('planModuleInput').value = '16w-hypertrophy';
+      document.getElementById('planWeeksInput').value = 12;
+      document.getElementById('planNoteInput').value = '';
+      document.getElementById('planWeeksJsonInput').value = '';
+    }
 
-      const strCount = completedLogs.filter(l => l.service_type === 'strength').length;
-      const msgCount = completedLogs.filter(l => l.service_type === 'massage').length;
-      const fnCount = completedLogs.filter(l => l.service_type === 'functional').length;
-      const totalType = strCount + msgCount + fnCount;
-      document.getElementById('typeBarFill').style.width = `${totalType > 0 ? Math.round((strCount / totalType) * 100) : 0}\%`; document.getElementById('typeBreakdownText').textContent = `重訓 ${strCount} 堂｜運動按摩 ${msgCount} 堂｜功能性訓練 ${fnCount} 堂`;
+    function onPlanClientChange(cid) {
+      const matched = systemData.plans.find(p => String(p.client_id) === String(cid));
+      if (!matched) {
+        startNewPlan();
+        return;
+      }
+      loadPlanIntoForm(matched);
+    }
 
-      const lowBox = document.getElementById('lowPkgList');
-      lowBox.innerHTML = lowPkgs.length === 0
-        ? '<div class="muted">目前沒有剩餘堂數 2 堂以下的方案</div>'
-        : lowPkgs.map(p => {
-            const client = clients.find(c => c.client_id === p.client_id);
-            const cName = client ? client.name : p.client_id;
-            return `<div class
+    function loadPlanIntoForm(plan) {
+      if (plan.client_id) document.getElementById('planClientSelect').value = plan.client_id;
+      document.getElementById('planIdInput').value = plan.plan_id || '';
+      document.getElementById('planModuleInput').value = plan.module_id || '';
+      document.getElementById('planWeeksInput').value = Number(plan.weeks) || 12;
+      document.getElementById('planNoteInput').value = plan.note || '';
+      document.getElementById('planWeeksJsonInput').value = typeof plan.weeks_json === 'string'
+        ? plan.weeks_json
+        : JSON.stringify(plan.weeks_json || '');
+    }
+
+    function renderPlansTab() {
+      const el = document.getElementById('plansList');
+      if (!systemData.plans.length) {
+        el.innerHTML = '<div class="muted">尚無已存計畫</div>';
+        return;
+      }
+      el.innerHTML = systemData.plans.map((p, idx) => `
+        <div class="client-item">
+          <div>
+            <strong>${escapeHtml(p.plan_id || '未命名計畫')}</strong>
+            <span class="badge">${escapeHtml(p.client_id || '')}</span>
+            <div class="muted">模板：${escapeHtml(p.module_id || '')}｜週數：${escapeHtml(p.weeks || '')}｜備註：${escapeHtml(p.note || '無')}</div>
+          </div>
+          <button type="button" class="btn-sm" onclick="loadPlanIntoForm(systemData.plans[${idx}])">載入編輯</button>
+        </div>
+      `).join('');
+    }
+
+    async function savePlanToDatabase() {
+      const btn = document.getElementById('savePlanBtn');
+      const clientId = document.getElementById('planClientSelect').value;
+      if (!clientId) {
+        showToast('請先選擇對象學員', 'err');
+        return;
+      }
+      const plan = {
+        plan_id: document.getElementById('planIdInput').value.trim(),
+        client_id: clientId,
+        module_id: document.getElementById('planModuleInput').value.trim() || 'custom',
+        weeks: Number(document.getElementById('planWeeksInput').value) || 12,
+        note: document.getElementById('planNoteInput').value,
+        weeks_json: document.getElementById('planWeeksJsonInput').value.trim() || '[]',
+        updated_at: new Date().toISOString()
+      };
+      btn.disabled = true;
+      btn.textContent = '儲存中...';
+      try {
+        const res = await postToBackend({ action: 'savePlan', plan });
+        showToast(`已儲存到後端 Plans（${res.plan_id || plan.plan_id}）`, 'ok');
+        await loadSystemData();
+      } catch (err) {
+        showToast(`儲存計畫失敗：${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '儲存到後端 Plans 分頁';
+      }
+    }
+
+    async function addClientFromTab() {
+      const name = document.getElementById('newClientName').value.trim();
+      if (!name) {
+        showToast('請輸入學員姓名', 'err');
+        return;
+      }
+      const btn = document.getElementById('addClientBtn');
+      btn.disabled = true;
+      try {
+        await postToBackend({
+          action: 'addClient',
+          client: {
+            client_id: document.getElementById('newClientId').value.trim(),
+            name,
+            status: document.getElementById('newClientStatus').value,
+            latest_focus: document.getElementById('newClientFocus').value.trim()
+          },
+          initial_package_type: document.getElementById('newClientPkgType').value,
+          initial_package_sessions: Number(document.getElementById('newClientPkgSessions').value) || 0
+        });
+        document.getElementById('newClientName').value = '';
+        document.getElementById('newClientId').value = '';
+        document.getElementById('newClientFocus').value = '';
+        showToast('已新增學員到雲端', 'ok');
+        await loadSystemData();
+      } catch (err) {
+        showToast(`新增學員失敗：${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      try {
+        await postToBackend({
+          client_id: document.getElementById('clientSelect').value,
+          package_id: document.getElementById('packageSelect').value,
+          service_type: document.getElementById('serviceType').value,
+          date: document.getElementById('sessionDate').value,
+          status: document.getElementById('sessionStatus').value,
+          homework: document.getElementById('homework').value,
+          next_reminder: document.getElementById('nextReminder').value
+        });
+        document.getElementById('homework').value = '';
+        document.getElementById('nextReminder').value = '';
+        showToast('已儲存課程紀錄', 'ok');
+        await loadSystemData();
+      } catch (err) {
+        showToast(`儲存失敗：${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
