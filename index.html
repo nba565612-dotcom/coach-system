@@ -299,6 +299,7 @@
     <div class="topbar-actions">
       <button type="button" id="refreshBtn" class="btn btn-secondary" onclick="loadSystemData()">重新整理</button>
       <button type="button" class="btn btn-accent" onclick="selectView('log', false)">＋ 新增課程</button>
+      <button type="button" id="btnQuickAddClient" onclick="focusAddClientForm()">+ 新增學員</button>
     </div>
   </header>
 
@@ -368,28 +369,39 @@
     <section id="view-clients" class="card hidden">
       <h2>新增學員</h2>
       <div class="grid-2">
-        <div class="field"><label>學員姓名（必填）</label><input type="text" id="newClientName" /></div>
-        <div class="field"><label>學員編號（可留白）</label><input type="text" id="newClientId" /></div>
+        <label>
+          學員姓名（必填）
+          <input id="clientName" type="text" required />
+        </label>
+        <label>
+          學員編號（可留白）
+          <input id="clientIdInput" type="text" />
+        </label>
       </div>
-      <div class="grid-3">
-        <div class="field">
-          <label>狀態</label>
-          <select id="newClientStatus">
-            <option value="active">active</option>
-            <option value="paused">paused</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>初始方案課型</label>
-          <select id="newClientPkgType">
+
+      <div class="grid-2">
+        <label>
+          初始方案課型
+          <select id="initPackageType">
             <option value="strength">strength</option>
             <option value="massage">massage</option>
-            <option value="functional">functional</option>
           </select>
-        </div>
-        <div class="field"><label>初始總堂數</label><input type="number" id="newClientPkgSessions" min="0" value="0" /></div>
+        </label>
+        <label>
+          初始總堂數
+          <input id="initPackageSessions" type="number" value="20" min="0" />
+        </label>
       </div>
-      <div class="field"><label>訓練目標／重點提醒</label><input type="text" id="newClientFocus" /></div>
+
+      <label>
+        訓練目標 / 重點提醒
+        <input id="clientLatestFocus" type="text" />
+      </label>
+
+      <label>
+        傷病備註 / 禁忌動作
+        <input id="clientInjuryNotes" type="text" placeholder="例如：右肩夾擠、久坐腰緊" />
+      </label>
       <button type="button" id="addClientBtn" class="btn btn-primary" style="margin-bottom:18px;" onclick="addClientFromTab()">＋ 新增學員</button>
       <h2>學員清單</h2>
       <div id="clientsList"><div class="muted">尚無學員資料</div></div>
