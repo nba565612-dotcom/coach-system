@@ -299,7 +299,7 @@
     <div class="topbar-actions">
       <button type="button" id="refreshBtn" class="btn btn-secondary" onclick="loadSystemData()">重新整理</button>
       <button type="button" class="btn btn-accent" onclick="selectView('log', false)">＋ 新增課程</button>
-      <button type="button" id="btnQuickAddClient" onclick="focusAddClientForm()">+ 新增學員</button>
+      <button type="button" id="btnQuickAddClient" class="btn btn-secondary" onclick="focusAddClientForm()">＋ 新增學員</button>
     </div>
   </header>
 
@@ -369,39 +369,40 @@
     <section id="view-clients" class="card hidden">
       <h2>新增學員</h2>
       <div class="grid-2">
-        <label>
-          學員姓名（必填）
+        <div class="field">
+          <label for="clientName">學員姓名（必填）</label>
           <input id="clientName" type="text" required />
-        </label>
-        <label>
-          學員編號（可留白）
+        </div>
+        <div class="field">
+          <label for="clientIdInput">學員編號（可留白）</label>
           <input id="clientIdInput" type="text" />
-        </label>
+        </div>
       </div>
 
       <div class="grid-2">
-        <label>
-          初始方案課型
+        <div class="field">
+          <label for="initPackageType">初始方案課型</label>
           <select id="initPackageType">
             <option value="strength">strength</option>
             <option value="massage">massage</option>
           </select>
-        </label>
-        <label>
-          初始總堂數
+        </div>
+        <div class="field">
+          <label for="initPackageSessions">初始總堂數</label>
           <input id="initPackageSessions" type="number" value="20" min="0" />
-        </label>
+        </div>
       </div>
 
-      <label>
-        訓練目標 / 重點提醒
+      <div class="field">
+        <label for="clientLatestFocus">訓練目標 / 重點提醒</label>
         <input id="clientLatestFocus" type="text" />
-      </label>
+      </div>
 
-      <label>
-        傷病備註 / 禁忌動作
+      <div class="field">
+        <label for="clientInjuryNotes">傷病備註 / 禁忌動作</label>
         <input id="clientInjuryNotes" type="text" placeholder="例如：右肩夾擠、久坐腰緊" />
-      </label>
+      </div>
+
       <button type="button" id="addClientBtn" class="btn btn-primary" style="margin-bottom:18px;" onclick="addClientFromTab()">＋ 新增學員</button>
       <h2>學員清單</h2>
       <div id="clientsList"><div class="muted">尚無學員資料</div></div>
@@ -417,7 +418,6 @@
       <div id="exercisesList"><div class="muted">尚無動作庫資料</div></div>
     </section>
 
-    <!-- 訓練計畫：只讀與存後端 Plans 分頁 -->
     <section id="view-plans" class="card hidden">
       <div class="sheet-head">
         <h2>訓練計畫（後端 Plans 分頁）</h2>
@@ -512,6 +512,15 @@
       if (view === 'plans') renderPlansTab();
     }
 
+    function focusAddClientForm() {
+      selectView('clients', false);
+      const target = document.getElementById('clientName');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => target.focus(), 200);
+      }
+    }
+
     async function loadSystemData() {
       const btn = document.getElementById('refreshBtn');
       const status = document.getElementById('syncStatusText');
@@ -602,7 +611,12 @@
       const pkgText = pkgs.length
         ? pkgs.map(p => `${p.package_id}：剩餘 ${p.remaining_sessions ?? 0} 堂`).join(' / ')
         : '尚無方案';
-      box.innerHTML = `<strong>${escapeHtml(client.name || client.client_id)}</strong><span class="badge">${escapeHtml(client.status || 'active')}</span><div class="muted">${escapeHtml(pkgText)}</div><div class="muted">焦點：${escapeHtml(client.latest_focus || '無')}</div>`;
+      box.innerHTML = `
+        <strong>${escapeHtml(client.name || client.client_id)}</strong><span class="badge">${escapeHtml(client.status || 'active')}</span>
+        <div class="muted">${escapeHtml(pkgText)}</div>
+        <div class="muted">焦點：${escapeHtml(client.latest_focus || '無')}</div>
+        <div class="muted">傷病備註：${escapeHtml(client.injury_notes || '無')}</div>
+      `;
     }
 
     function renderPackageOptions() {
@@ -625,6 +639,7 @@
             <strong>${escapeHtml(c.name || c.client_id)}</strong>
             <span class="badge">${escapeHtml(c.client_id)}</span>
             <div class="muted">狀態：${escapeHtml(c.status || 'active')}｜焦點：${escapeHtml(c.latest_focus || '無')}</div>
+            <div class="muted">傷病備註：${escapeHtml(c.injury_notes || '無')}</div>
           </div>
         </div>
       `).join('');
@@ -736,7 +751,7 @@
     }
 
     async function addClientFromTab() {
-      const name = document.getElementById('newClientName').value.trim();
+      const name = document.getElementById('clientName').value.trim();
       if (!name) {
         showToast('請輸入學員姓名', 'err');
         return;
@@ -747,17 +762,19 @@
         await postToBackend({
           action: 'addClient',
           client: {
-            client_id: document.getElementById('newClientId').value.trim(),
+            client_id: document.getElementById('clientIdInput').value.trim(),
             name,
-            status: document.getElementById('newClientStatus').value,
-            latest_focus: document.getElementById('newClientFocus').value.trim()
+            status: 'active',
+            injury_notes: document.getElementById('clientInjuryNotes').value.trim(),
+            latest_focus: document.getElementById('clientLatestFocus').value.trim()
           },
-          initial_package_type: document.getElementById('newClientPkgType').value,
-          initial_package_sessions: Number(document.getElementById('newClientPkgSessions').value) || 0
+          initial_package_type: document.getElementById('initPackageType').value,
+          initial_package_sessions: Number(document.getElementById('initPackageSessions').value) || 0
         });
-        document.getElementById('newClientName').value = '';
-        document.getElementById('newClientId').value = '';
-        document.getElementById('newClientFocus').value = '';
+        document.getElementById('clientName').value = '';
+        document.getElementById('clientIdInput').value = '';
+        document.getElementById('clientLatestFocus').value = '';
+        document.getElementById('clientInjuryNotes').value = '';
         showToast('已新增學員到雲端', 'ok');
         await loadSystemData();
       } catch (err) {
